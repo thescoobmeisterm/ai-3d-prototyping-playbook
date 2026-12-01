@@ -135,7 +135,7 @@ image(s, "cyberdeck-tufty.png", 7.2, 0.0, 6.13, 7.5, frame=False)
 box(s, 0, 0, 7.6, 7.5, fill=BG, shape=MSO_SHAPE.RECTANGLE)
 text(s, 0.7, 1.2, 6.6, 0.4, "DESIGN.AI  ·  TALK", size=14, color=AMBER, bold=True)
 text(s, 0.7, 1.7, 6.8, 2.4, [[("From clicks", {})], [("to prompts", {"color": TEAL})]], size=58, bold=True, spacing=0.95)
-text(s, 0.7, 3.75, 6.5, 1.4, "How we use AI agents, reusable skills, Blender MCP and scripts to prototype "
+text(s, 0.7, 3.75, 6.5, 1.4, "How we use AI agents, reusable skills, Blender and Python scripts to prototype "
      "3D parts for circuit boards, robots, clocks and more.", size=19, color=MUTED)
 box(s, 0.7, 5.45, 0.08, 0.9, fill=AMBER, shape=MSO_SHAPE.RECTANGLE)
 text(s, 0.95, 5.4, 6.6, 1.0, [[("DVGPro", {"bold": True, "size": 18})], [(REPO, {"color": MUTED, "size": 13, "font": MONO})]])
@@ -186,7 +186,7 @@ steps = [
     ("2", "Agent + skill", "Hermes / Claude Code / Codex loads the matching SKILL.md playbook.", TEAL),
     ("3", "Script", "Parametric Python: manifold3d, trimesh, shapely, bpy, KiCad files.", TEAL),
     ("4", "Verify", "Watertight, one body, extents, clearances along the insertion axis.", TEAL),
-    ("5", "Render", "Headless Blender six-view sheet of the exact STL. Blender MCP for live look-dev.", TEAL),
+    ("5", "Render", "Headless Blender renders a six-view sheet of the exact STL.", TEAL),
     ("6", "Fit coupon", "Print the small test first. Measure, change one parameter, re-run.", AMBER),
 ]
 cw = 1.95
@@ -227,14 +227,14 @@ for i, (k, a, b) in enumerate(rows):
 footer(s, 5)
 
 # 6 ─ Toolkit ----------------------------------------------------------------------
-s = new_slide("The stack. Nothing exotic: an agent, markdown skills, Blender (both live via MCP and headless), "
+s = new_slide("The stack. Nothing exotic: an agent, markdown skills, Blender driven by agent-written scripts, "
               "and a handful of Python geometry libraries. KiCad for boards. Our slicer and printer at the end.")
 title(s, "The toolkit", "Small, boring, composable tools")
 cards = [
     ("AI agent", "Hermes, Claude Code, Codex. Reads the brief, loads skills, writes & runs code.", AMBER),
     ("Skills", "SKILL.md playbooks: procedure + pitfalls + checks. Version-controlled know-how.", AMBER),
-    ("Blender MCP", "Agent drives a live Blender scene through an add-on socket: inspect, materials, look-dev.", TEAL),
-    ("Headless Blender", "blender -b -P render.py — repeatable six-view inspection sheets of the exact STL.", TEAL),
+    ("Blender, scripted", "Agent writes bpy scripts; blender -b -P runs them headless: joints, renders, sheets.", TEAL),
+    ("Vision checks", "The model reads reference photos and reviews every render before a human does.", TEAL),
     ("Python geometry", "manifold3d (CSG), trimesh (checks), shapely (2D outlines), numpy.", TEAL),
     ("Boards & previews", "KiCad files, BOM CSVs, browser previews of PCBs and LED behaviour.", TEAL),
     ("uv", "uv run --with … — every script declares its deps; nothing to install by hand.", MUTED),
@@ -247,6 +247,33 @@ for i, (h, d, c) in enumerate(cards):
     text(s, x + 0.22, y + 0.5, 2.5, 0.5, h, size=19, bold=True)
     text(s, x + 0.22, y + 1.02, 2.5, 1.25, d, size=13, color=MUTED)
 footer(s, 6)
+
+# 6b ─ Models --------------------------------------------------------------------
+s = new_slide("Which models, by job. 'What we used' comes from our session logs: the clock part started on Claude Fable 5.2 and rev 2 "
+              "ran on GPT-6.2 Astra; Cyberdeck and InMoov ran on GPT-6.2 Sol; DeckRail and its latch-rework subagent ran on GPT-6.1 Sol; "
+              "GrowBot v2 was built by Codex on a GPT-6 model; this deck was built with Claude Opus 5.5. These are our picks, not benchmarks, "
+              "and model names change monthly. The skills and the checks matter more than the model.")
+title(s, "Choosing models", "Which AI models to use, by job")
+hdr_y = 1.75
+box(s, 0.6, hdr_y, 12.1, 0.5, fill=PANEL2)
+for x, w, t in [(0.8, 2.9, "JOB"), (3.8, 3.7, "WHAT WE USED"), (7.6, 5.0, "RECOMMENDATION")]:
+    text(s, x, hdr_y + 0.1, w, 0.35, t, size=12, bold=True, color=AMBER)
+rows = [
+    ("Brief, design & review", "Claude Opus 5.5 · Claude Fable 5.2", "Frontier reasoning model with strong vision and writing. Turns a vague ask into a brief; judges 'does it look right'."),
+    ("Parametric CAD code", "GPT-6.2 Sol / Astra (Codex, Hermes)", "Agentic coding model that runs long tool loops: writes the generator, runs checks and fixes failures."),
+    ("Bounded subtasks", "GPT-6.1 Sol subagents", "Faster or cheaper model with a tight spec: measurement sheets, one verifier fix. Parent reviews."),
+    ("Vision checks", "Same multimodal agent, every project", "Any multimodal model: read the photo, then review renders of the exported file."),
+    ("Image → 3D", "Basketball chair: image-to-3D generator", "Dedicated generator for organic forms. Treat output as a concept mesh, then verify like any part."),
+    ("Local / free models", "Not used for geometry yet", "Fine for READMEs and summaries. Test on a known part before trusting with CAD."),
+]
+for i, (job, used, rec) in enumerate(rows):
+    y = 2.32 + i * 0.7
+    box(s, 0.6, y, 12.1, 0.64, fill=PANEL if i % 2 == 0 else BG)
+    text(s, 0.8, y + 0.13, 2.9, 0.5, job, size=15, bold=True)
+    text(s, 3.8, y + 0.15, 3.7, 0.5, used, size=13, color=TEAL)
+    text(s, 7.6, y + 0.04, 5.0, 0.6, rec, size=12, color=MUTED)
+text(s, 0.6, 6.56, 12.1, 0.35, "Pick by job, not brand. The skill and the checks carry more weight than the model.", size=13, bold=True, color=AMBER, align=PP_ALIGN.CENTER)
+footer(s)
 
 # 7 ─ Skills ------------------------------------------------------------------------
 s = new_slide("Skills are the secret weapon. A skill is just a markdown file with frontmatter the agent loads when a task matches. "
@@ -436,29 +463,40 @@ for i, c in enumerate(checks):
     text(s, 8.25, y + 0.14, 4.4, 0.5, c, size=16)
 footer(s, 11)
 
-# 12 ─ Blender MCP ---------------------------------------------------------------------
-s = new_slide("Blender MCP: an MCP server plus a Blender add-on that opens a local socket, so the agent can query the scene, create or "
-              "modify objects, set materials and run Python inside the open Blender session. We use it for interactive look-dev and "
-              "quick inspection. For anything we ship, we capture the steps into a headless script so the result is reproducible.")
-title(s, "Blender MCP", "Letting the agent drive a live Blender session")
-nodes = [("AI agent", "Claude / Hermes", AMBER), ("MCP server", "blender-mcp (uvx)", TEAL), ("Blender add-on", "socket in the open scene", TEAL), ("Blender", "objects · materials · renders", MUTED)]
-for i, (h, d, c) in enumerate(nodes):
-    x = 0.6 + i * 3.12
-    box(s, x, 1.95, 2.6, 1.35, fill=PANEL, line=c)
-    text(s, x, 2.08, 2.6, 0.5, h, size=19, bold=True, align=PP_ALIGN.CENTER)
-    text(s, x, 2.6, 2.6, 0.5, d, size=13, color=MUTED, align=PP_ALIGN.CENTER)
-    if i < 3:
-        a = s.shapes.add_shape(MSO_SHAPE.RIGHT_ARROW, Inches(x + 2.65), Inches(2.45), Inches(0.42), Inches(0.35))
-        a.fill.solid(); a.fill.fore_color.rgb = c; a.line.fill.background()
-box(s, 0.6, 3.65, 5.9, 3.1, fill=PANEL)
-text(s, 0.85, 3.8, 5.4, 0.5, "Live, via MCP", size=19, bold=True, color=TEAL)
-bullets(s, 0.85, 4.35, 5.5, 2.4, ["Inspect an imported STL: bounds, orientation", "Try materials & lighting for presentation renders",
-                                  "“Rotate it so the slot faces the camera”", "Explore before committing to a script"], size=15, gap=4)
-box(s, 6.8, 3.65, 5.9, 3.1, fill=PANEL)
-text(s, 7.05, 3.8, 5.4, 0.5, "Headless, via script", size=19, bold=True, color=AMBER)
-bullets(s, 7.05, 4.35, 5.5, 2.4, ["blender -b -P render_inspection.py -- part.stl out/", "Identical views across every revision",
-                                  "Runs on any machine / CI, no GUI", "This is what ships with the STL"], size=15, gap=4, bcolor=AMBER)
-footer(s, 12)
+# 12 ─ Blender today + Blender MCP (future) ----------------------------------------
+s = new_slide("Honest status: every Blender step in these projects was a Python script the agent wrote and ran headless "
+              "(InMoov joints via build_joints.py, the foot renders, the inspection sheets). Blender MCP is installed (the add-on is "
+              "enabled and the repo is cloned) but it isn't connected to any of our agents yet, so it hasn't been used on a project. "
+              "That's the next experiment. The biggest wins we expect: conversational look-dev for presentation renders, a live scene "
+              "the agent and a human can both edit, and cleanup of image-to-3D meshes like the basketball chair. Rule we'll keep: explore "
+              "live, ship from a script.")
+title(s, "Blender: today & next", "Scripts today, Blender MCP next")
+box(s, 0.6, 1.8, 5.2, 4.95, fill=PANEL, line=TEAL)
+text(s, 0.85, 2.0, 4.8, 0.5, "TODAY · in every project", size=13, bold=True, color=TEAL)
+text(s, 0.85, 2.35, 4.8, 0.6, "Agent-written Blender scripts", size=21, bold=True)
+bullets(s, 0.85, 3.05, 4.8, 2.4, [
+    ("bpy scripts ", "build, fuse and rotate parts (InMoov joints)"),
+    ("Headless renders ", "with the same cameras every revision"),
+    ("Runs anywhere, ", "no GUI; the script ships with the STL"),
+], size=15, gap=6)
+box(s, 0.85, 5.55, 4.7, 0.95, fill=RGBColor(0x0A, 0x0F, 0x1C))
+text(s, 1.0, 5.62, 4.5, 0.85, [[("blender -b -P render_inspection.py \\", {})], [("  -- part.stl out/", {"color": TEAL})]], size=13, font=MONO)
+
+box(s, 6.05, 1.8, 6.65, 4.95, fill=PANEL, line=AMBER)
+text(s, 6.3, 2.0, 4.0, 0.5, "FUTURE ADDITION", size=13, bold=True, color=AMBER)
+chip = box(s, 9.55, 1.95, 2.95, 0.42, fill=PANEL2)
+text(s, 9.55, 1.95, 2.95, 0.42, "installed · not wired up yet", size=11, color=MUTED, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+text(s, 6.3, 2.35, 6.2, 0.6, "Blender MCP: talk to a live scene", size=21, bold=True)
+benefits = [
+    ("See the scene: ", "agent queries objects, sizes and orientation without re-running scripts"),
+    ("Faster look-dev: ", "materials, lighting and cameras for presentation renders, by conversation"),
+    ("Human + agent, one scene: ", "nudge by hand, the agent picks up from the current state"),
+    ("Assets & image→3D: ", "Poly Haven, Sketchfab, Hyper3D Rodin and Hunyuan3D, straight into the scene"),
+    ("Mesh cleanup: ", "repair and scale generated models (like the chair) interactively"),
+]
+bullets(s, 6.3, 3.05, 6.25, 3.0, benefits, size=14, gap=5, bcolor=AMBER)
+text(s, 6.3, 6.15, 6.25, 0.5, [[("Rule we'll keep: ", {"bold": True, "color": AMBER}), ("explore live, ship from a script. Safe mode on.", {"color": MUTED})]], size=13)
+footer(s)
 
 # 13 ─ Prompt patterns --------------------------------------------------------------
 s = new_slide("Four prompt shapes that cover most of our work. Full versions with fill-in-the-blank fields are in prompts/ in the repo.")
@@ -531,7 +569,7 @@ tree = [
     ("skills/", "SKILL.md playbooks: printable parts, model regression, Gridfinity PCBs, inspection renders"),
     ("prompts/", "fill-in-the-blank prompts for each workflow"),
     ("scripts/", "mesh_check.py · render_inspection.py · examples/"),
-    ("docs/", "workflow, Blender MCP setup, then vs now"),
+    ("docs/", "workflow, model picks, Blender MCP (future)"),
     ("deck/", "this presentation + the script that builds it"),
 ]
 box(s, 0.6, 3.0, 7.6, 3.7, fill=RGBColor(0x0A, 0x0F, 0x1C), line=PANEL2)

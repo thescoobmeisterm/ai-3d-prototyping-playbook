@@ -1,4 +1,6 @@
-# Blender MCP session
+# Blender MCP session (future / experimental)
+
+> Not yet used on our projects. Kept here for the first experiment.
 
 Requires the Blender MCP add-on running in an open Blender (see `docs/blender-mcp-setup.md`).
 

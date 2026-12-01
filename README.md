@@ -1,6 +1,6 @@
 # AI × 3D Prototyping Playbook
 
-Skills, prompts and scripts from our design.ai talk **"From clicks to prompts"**: how we use AI agents, reusable skills, Blender MCP and small Python scripts to prototype 3D parts for circuit boards, robots, clock parts and more.
+Skills, prompts and scripts from our design.ai talk **"From clicks to prompts"**: how we use AI agents, reusable skills, Blender and small Python scripts to prototype 3D parts for circuit boards, robots, clock parts and more.
 
 ![Inspection sheet rendered by scripts/render_inspection.py](deck/assets/bracket-inspection.png)
 
@@ -27,7 +27,8 @@ Describe the part → an agent writes the geometry **as code** → the script pr
 | [`skills/`](skills/) | `SKILL.md` playbooks an agent loads when a task matches. Drop them into Claude Code (`~/.claude/skills/`), Hermes (`~/.hermes/skills/`) or any agent that reads markdown skills |
 | [`prompts/`](prompts/) | Fill-in-the-blank prompts for each workflow |
 | [`scripts/`](scripts/) | `mesh_check.py`, `render_inspection.py` and runnable examples |
-| [`docs/`](docs/) | The workflow, Blender MCP setup, then-vs-now |
+| [`docs/models.md`](docs/models.md) | Which AI models to use, by job |
+| [`docs/`](docs/) | The workflow, which AI models to use, then-vs-now, Blender MCP (future addition) |
 
 ## Try it in three commands
 
@@ -48,7 +49,7 @@ blender -b -P scripts/render_inspection.py -- out/bracket.stl out/inspection
 ## Skills included
 
 - **ai-3d-prototyping-workflow** – the end-to-end loop; start here.
-- **blender-inspection-renders** – consistent six-view sheets of the exact STL, plus when to use Blender MCP instead.
+- **blender-inspection-renders** – consistent six-view sheets of the exact STL from agent-written Blender scripts.
 - **printable-accessory-design** – mounts, fitted accessories, robot parts, revising existing STLs, fit coupons.
 - **procedural-model-regression** – photo-derived parts and revision checks; Three.js procedural models.
 - **gridfinity-pcb-modules** – Gridfinity-sized PCB modules on a 6-wire bus: KiCad, BOM, PCBWay, browser previews, press-fit docking.
@@ -61,6 +62,10 @@ These are real working skills, lightly edited for sharing. Some rules reference 
 uv run --with python-pptx --with pillow deck/build_deck.py
 soffice --headless --convert-to pdf --outdir deck deck/ai-3d-prototyping.pptx
 ```
+
+## Status: Blender MCP
+
+Every Blender step in the example projects was an agent-written `bpy` script run headless. [Blender MCP](https://github.com/ahujasid/blender-mcp) is installed but not yet connected to our agents. It's listed as a **future addition**; see [docs/blender-mcp-setup.md](docs/blender-mcp-setup.md) for the expected benefits.
 
 ## Contributing
 

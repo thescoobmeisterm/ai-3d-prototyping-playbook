@@ -1,6 +1,6 @@
 ---
 name: blender-inspection-renders
-description: "Use when showing a 3D part for review. Render the exact STL headless; use Blender MCP for live look-dev."
+description: "Use when showing a 3D part for review. Render the exact STL headless from an agent-written script."
 version: 1.0.0
 license: MIT
 ---
@@ -21,7 +21,7 @@ blender -b -P scripts/render_inspection.py -- part.stl out/ --color 2a9d8f
 - For openings, add an end-on view aligned with the opening and an oblique view that shows its depth.
 - For assemblies, render model-only and with-mating-part views; translucent mating parts can hide the geometry you need to check.
 
-## Live, via Blender MCP (exploration)
+## Future: live sessions via Blender MCP (not yet in our workflow)
 Use the [blender-mcp](https://github.com/ahujasid/blender-mcp) server + add-on when you want to *talk* to an open scene: check orientation, try materials/lighting for presentation shots, or quickly inspect an imported part. Once a view or material is worth keeping, capture it in a headless script – live-session state is not reproducible.
 
 ## Pitfalls
