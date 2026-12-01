@@ -110,9 +110,21 @@ def caption(s, x, y, w, t, color=MUTED, size=12, align=PP_ALIGN.LEFT):
     text(s, x, y, w, 0.35, t, size=size, color=color, align=align)
 
 
-def footer(s, n):
+def footer(s, n=None):
+    n = len(prs.slides)
     text(s, 0.6, 7.05, 8, 0.3, "AI × 3D Prototyping  ·  design.ai", size=10, color=MUTED)
     text(s, 11.7, 7.05, 1.1, 0.3, str(n), size=10, color=MUTED, align=PP_ALIGN.RIGHT)
+
+
+def media(s, name, x, y, w, h, label="Add image"):
+    """Image if deck/assets/<name> exists, else a dashed drop-zone placeholder."""
+    if (A / name).exists():
+        return image(s, name, x, y, w, h)
+    ph = box(s, x, y, w, h, fill=PANEL, line=AMBER)
+    ph.line.dash_style = 4  # dash
+    text(s, x, y, w, h, [[(label, {"bold": True, "color": AMBER})], [(f"drop deck/assets/{name} and rebuild", {"size": 11, "color": MUTED, "font": MONO})]],
+         size=16, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+    return ph
 
 
 # 1 ─ Title ------------------------------------------------------------------
@@ -131,19 +143,19 @@ text(s, 0.95, 5.4, 6.6, 1.0, [[("DVGPro", {"bold": True, "size": 18})], [(REPO, 
 # 2 ─ What we've made ---------------------------------------------------------
 s = new_slide("Quick tour of real outputs. Every one of these started as a sentence, a photo or a product page — "
               "not a CAD session. Each was delivered as STL + the script that made it + an inspection sheet.")
-title(s, "What we've made", "Real parts, made by describing them")
+title(s, "Example projects", "Six real projects, made by describing them")
 tiles = [
-    ("clock-six-views.png", "Clock chime selector", "from a photo"),
-    ("inmoov-foot-v2.png", "InMoov Petit robot feet", "v1 → v2"),
-    ("growbot-saddle-v2.png", "GrowBot phone saddle", "robot mount"),
-    ("cyberdeck-v2-sheet.png", "Badgeware Cyberdeck", "board armour"),
-    ("fusetube-pcb.png", "DeckRail Fuse-Tube PCB", "KiCad"),
-    ("deckrail-assembly.png", "DeckRail press-fit dock", "spring contacts"),
+    ("clock-six-views.png", "Clock part", "from photos"),
+    ("inmoov-leg-joints.png", "InMoov legs", "joint & foot mods"),
+    ("cyberdeck-tufty.png", "Badgeware Cyberdeck", "armour design"),
+    ("growbot-saddle-v2.png", "GrowBot saddle", "robot accessory"),
+    ("basketball-chair.png", "Basketball chair", "image → 3D"),
+    ("deckrail-r4-assembly.png", "Cartridges & rails", "circuit modules"),
 ]
 tw, th = 3.85, 2.0
 for i, (img, name, sub) in enumerate(tiles):
     x = 0.6 + (i % 3) * (tw + 0.3); y = 1.85 + (i // 3) * (th + 0.6)
-    image(s, img, x, y, tw, th)
+    media(s, img, x, y, tw, th, "Basketball chair renders")
     text(s, x, y + th + 0.05, tw, 0.5, [[(name, {"bold": True, "size": 14}), ("  " + sub, {"color": MUTED, "size": 12})]])
 footer(s, 2)
 
@@ -272,58 +284,136 @@ for i, q in enumerate(quotes):
     text(s, 6.85, y + 0.08, 5.7, 0.7, q, size=16, anchor=MSO_ANCHOR.MIDDLE)
 footer(s, 7)
 
-# 8 ─ Case: clock -----------------------------------------------------------------------
-s = new_slide("Clock chime selector. A small cam part from a clock movement, no drawing available. The agent digitised the outline "
-              "from a photo, scaled it from one known length (63 mm), swept the cam ramps and built the part in ~40 lines of Python. "
-              "Rev 2 exists because the end-view inspection showed the mounting slot was a blind pocket — the skill now says: "
-              "inspect the end and underside before choosing a cut. We also generated a measurement guide so the owner could confirm dims.")
-title(s, "Case study · clock parts", "A chime-selector cam, rebuilt from a photo")
-image(s, "clock-six-views.png", 0.6, 1.8, 5.4, 4.75)
-image(s, "clock-measure-outline.png", 6.25, 1.8, 6.45, 2.2)
-caption(s, 6.25, 4.03, 6.45, "Measurement guide the agent generated so the owner can confirm checkpoints with calipers.")
-bullets(s, 6.25, 4.45, 6.45, 2.4, [
-    ("Photo → outline ", "digitised, scaled from one measured length"),
-    ("~40 lines of Python ", "manifold3d CSG, exports one watertight solid"),
-    ("Rev 2 ", "end-view check revealed a blind pocket → side-entry slot"),
-], size=15, gap=6)
-footer(s, 8)
+# ── Example project slides ──────────────────────────────────────────────────
 
-# 9 ─ Case: robotics ----------------------------------------------------------------------
-s = new_slide("Robotics. InMoov Petit feet: v1 vs v2 generated from build_feet_v1/v2.py, rendered with the same headless Blender script "
-              "so revisions compare like-for-like. GrowBot saddle: phone mount for a robot vacuum — product identified from a screenshot, "
-              "manufacturer dims used, and a tiny slot coupon to print first. Honest framing: valid meshes ≠ a walking robot.")
-title(s, "Case study · robotics", "Robot feet, joints and a robot-vacuum saddle")
-image(s, "inmoov-foot-v1.png", 0.6, 1.8, 3.0, 2.55)
-image(s, "inmoov-foot-v2.png", 3.75, 1.8, 3.0, 2.55)
-caption(s, 0.6, 4.38, 6.15, "InMoov Petit foot v1 → v2: same render script, so revisions compare like-for-like.")
-image(s, "inmoov-leg-joints.png", 0.6, 4.8, 3.0, 1.95)
-image(s, "growbot-saddle-v2.png", 3.75, 4.8, 3.0, 1.95)
-bullets(s, 7.1, 1.85, 5.6, 5.0, [
-    ("Start from existing STLs ", "— keep the original untouched, measure bounds & bodies first"),
-    ("Preserve interfaces ", "— servo-hole spacing and pivots stay; only the contour changes"),
-    ("Saddle from a screenshot ", "— exact case identified, manufacturer dims, 8 mm slot coupon first"),
-    ("Stability is engineering ", "— support polygon, ankle position, mass; not 'clover looks stable'"),
-    ("Label what's unproven ", "— printable ≠ walking-ready"),
-], size=16)
-footer(s, 9)
+def project(kicker, heading, notes):
+    s = new_slide(notes)
+    title(s, kicker, heading)
+    return s
 
-# 10 ─ Case: circuit boards ---------------------------------------------------------------
-s = new_slide("Circuit boards. Two flavours: enclosures that fit existing boards (Pimoroni Badgeware Tufty/Badger/Blinky 2350 — "
-              "reference geometry checked for zero penetration across all three boards) and our own Gridfinity-sized PCB modules on "
-              "a 6-wire DeckRail bus. The agent drafts KiCad files, BOMs, a browser preview, and the mechanical dock — including a "
-              "datasheet-driven 0.90 mm working gap for Harwin spring contacts.")
-title(s, "Case study · circuit boards", "Enclosures that fit boards — and boards that fit bins")
-image(s, "cyberdeck-tufty.png", 0.6, 1.8, 4.1, 3.2)
-caption(s, 0.6, 5.03, 4.1, "Cyberdeck armour for Pimoroni Badgeware boards.")
-image(s, "fusetube-pcb.png", 4.9, 1.8, 3.2, 3.2)
-caption(s, 4.9, 5.03, 3.2, "DeckRail fuse-tube module preview.")
-image(s, "deckrail-assembly.png", 8.3, 1.8, 4.4, 3.2)
-caption(s, 8.3, 5.03, 4.4, "Press-fit dock: assembly + exploded.")
-bullets(s, 0.6, 5.5, 12.1, 1.5, [
-    ("Fit-around-the-board: ", "reference meshes of 3 boards, zero penetration, open USB/display/button volumes"),
-    ("Board-in-a-bin: ", "Gridfinity 42 mm grid, 6-net bus, KiCad + BOM + browser preview; contact gap from the datasheet"),
+
+def facts(s, x, y, w, items, size=15, h=None):
+    """Small labelled fact rows: [(label, value), ...]"""
+    for i, (k, v) in enumerate(items):
+        yy = y + i * 0.62
+        box(s, x, yy, w, 0.54, fill=PANEL)
+        text(s, x + 0.18, yy + 0.09, 1.75, 0.4, k, size=12, bold=True, color=AMBER)
+        text(s, x + 1.95, yy + 0.08, w - 2.05, 0.45, v, size=size - 2)
+
+
+# P1 clock --------------------------------------------------------------------
+s = project("Example 1 · clock part", "Reproducing a clock part from photos",
+    "A chime-selector cam from a clock movement; no drawing exists. Photos plus one caliper measurement (63 mm overall). "
+    "The agent digitised the outline from the most overhead photo, scaled from that one length, swept the cam ramps and built it "
+    "in about 40 lines of Python with manifold3d. Rev 2 happened because the end view showed the mount was a side-entry slot, not "
+    "a blind pocket. The agent also produced a measurement guide so the owner could confirm checkpoints with calipers.")
+image(s, "clock-six-views.png", 0.6, 1.8, 5.4, 4.85)
+image(s, "clock-measure-outline.png", 6.25, 1.8, 6.45, 2.1)
+caption(s, 6.25, 3.93, 6.45, "Generated measurement guide: checkpoints to confirm with calipers.")
+facts(s, 6.25, 4.4, 6.45, [
+    ("Input", "Photos + one measured length (63 mm)"),
+    ("Method", "Outline traced → scaled → cams swept, ~40 lines"),
+    ("Rev 2", "End view showed a side-entry slot, not a pocket"),
+    ("Output", "STL · script · six views · measurement sheet"),
+])
+footer(s)
+
+# P2 InMoov ------------------------------------------------------------------
+s = project("Example 2 · robotics", "InMoov Petit legs: modifying existing parts",
+    "Starting from the published InMoov Petit STLs. Leg joints: the agent kept the original lower-arm (28.17 mm) and upper-arm "
+    "(19.28 mm) tops at source scale, fused them into a 42×42 mm bridge, and made an aligned and a 90°-twisted version; both are "
+    "single solids with zero non-manifold edges. Feet: v1 then v2 (open the toe bracket, thinner 5 mm sole) keeping the original "
+    "pivot ears. Same render script for both, so revisions compare like-for-like. Not yet walk-tested.")
+image(s, "inmoov-joint-source.png", 0.6, 1.8, 4.0, 2.75)
+caption(s, 0.6, 4.58, 4.0, "1 · Inspect the untouched source joint")
+image(s, "inmoov-leg-joints.png", 4.75, 1.8, 4.0, 2.75)
+caption(s, 4.75, 4.58, 4.0, "2 · Aligned vs 90°-twisted joint")
+image(s, "inmoov-foot-v1.png", 8.9, 1.8, 1.95, 2.75)
+image(s, "inmoov-foot-v2.png", 10.75, 1.8, 1.95, 2.75)
+caption(s, 8.9, 4.58, 3.8, "3 · Foot v1 → v2")
+bullets(s, 0.6, 5.05, 12.1, 1.9, [
+    ("Source files stay read-only: ", "measure bounds, bodies and pivot holes before touching anything"),
+    ("Keep the interfaces: ", "servo-hole spacing and pivot ears untouched; only the contour or rotation changes"),
+    ("Label the limits: ", "a printable mesh isn't a walking robot. Gait, load and servo torque get tested separately"),
 ], size=15, gap=4)
-footer(s, 10)
+footer(s)
+
+# P3 Cyberdeck -----------------------------------------------------------------
+s = project("Example 3 · enclosure design", "Badgeware Cyberdeck: armour for three boards",
+    "Screw-fastened replacement armour for the Pimoroni Badgeware Tufty, Badger and Blinky 2350, styled after a rugged concept image. "
+    "V1 was a fit-development frame with one universal front; V2 adds device-specific fronts, captive button caps, a shared rear tray, "
+    "yellow armour plates and engraved lettering. Verification: 344,930 reference-surface samples across all three boards with zero "
+    "penetration, plus exact booleans. The concept's nine fictional buttons were replaced by the real five, and the USB port moved to the real side.")
+image(s, "cyberdeck-v1.png", 0.6, 1.8, 3.6, 3.3)
+caption(s, 0.6, 5.13, 3.6, "V1: fit-development frame")
+image(s, "cyberdeck-tufty.png", 4.35, 1.8, 4.3, 3.3)
+caption(s, 4.35, 5.13, 4.3, "V2: Tufty installed")
+image(s, "cyberdeck-rear.png", 8.8, 1.8, 3.9, 3.3)
+caption(s, 8.8, 5.13, 3.9, "V2: shared rear tray")
+bullets(s, 0.6, 5.6, 12.1, 1.4, [
+    ("Concept → real constraints: ", "the 9 buttons in the art became the board's real 5; USB-C on the side where it actually is"),
+    ("Proved, not eyeballed: ", "344,930 surface samples, zero penetration across all 3 boards; ports and buttons kept open"),
+], size=15, gap=4)
+footer(s)
+
+# P4 GrowBot --------------------------------------------------------------------
+s = project("Example 4 · robot accessory", "GrowBot saddle: from blob to Western saddle",
+    "A phone mount that makes our robot vacuum look like it's wearing a saddle. The agent identified the exact case from a screenshot "
+    "and used manufacturer dimensions. v1 fitted fine but looked like a blob. The brief was rewritten (pommel, cantle, skirts, horn) and "
+    "v2 was regenerated parametrically: 122 × 75.4 × 57.5 mm, one solid. A short slot coupon is printed first. Adhesion and stability "
+    "while the robot moves are not tested yet.")
+image(s, "growbot-saddle-v1.png", 0.6, 1.8, 2.9, 3.35)
+caption(s, 0.6, 5.18, 2.9, "v1: fits, but it's a blob")
+image(s, "growbot-saddle-v2-phone.png", 3.65, 1.8, 4.6, 3.35)
+caption(s, 3.65, 5.18, 4.6, "v2: horn, pommel, cantle, skirts")
+facts(s, 8.45, 1.8, 4.25, [
+    ("Input", "Screenshot of the phone case"),
+    ("Dims", "Manufacturer spec, not packaging"),
+    ("Fit", "8 mm slot coupon printed first"),
+    ("v2", "122 × 75.4 × 57.5 mm, one solid"),
+    ("Mount", "Flat base, removable foam tape"),
+], size=14)
+bullets(s, 0.6, 5.7, 12.1, 1.2, [
+    ("Lesson: ", "visual fidelity is its own acceptance test. Write the look (horn, cantle, skirts) into the brief, not just the fit"),
+], size=15)
+footer(s)
+
+# P5 Basketball chair ---------------------------------------------------------
+s = project("Example 5 · image → 3D", "Basketball chair: from a picture to a model",
+    "TODO: fill in the tool used for image-to-3D generation and the actual steps/numbers. Add renders as "
+    "deck/assets/basketball-chair.png (and basketball-chair-source.png for the input image), then rebuild the deck.")
+media(s, "basketball-chair-source.png", 0.6, 1.8, 3.9, 4.0, "Source image")
+arr = s.shapes.add_shape(MSO_SHAPE.RIGHT_ARROW, Inches(4.65), Inches(3.55), Inches(0.5), Inches(0.5))
+arr.fill.solid(); arr.fill.fore_color.rgb = AMBER; arr.line.fill.background()
+media(s, "basketball-chair.png", 5.3, 1.8, 4.2, 4.0, "Generated chair")
+bullets(s, 9.75, 1.85, 3.0, 4.2, [
+    ("Image → mesh ", "with an image-to-3D model"),
+    ("Clean up: ", "repair, scale to real size"),
+    ("Verify: ", "watertight, one body"),
+    ("Render ", "the exact export"),
+], size=15)
+caption(s, 0.6, 5.9, 12.1, "Concept-first workflow: generate the form from a picture, then make it physically real with the same checks.", size=14)
+footer(s)
+
+# P6 Cartridges & rails ----------------------------------------------------------
+s = project("Example 6 · circuit hardware", "Cyberdeck circuit cartridges & rails",
+    "DeckRail: Gridfinity-sized circuit cartridges on a 6-wire bus (GND, 5V, SDA, SCL, INT, SPARE). V1 was screw-mounted bench carriers "
+    "in five lengths (1×1 to 1×5) from one generator. The requirement then changed: cartridges must press straight onto the rail front "
+    "without disturbing neighbours. R4 uses Harwin S7221-45R spring contacts (0.90 mm working height from the datasheet) and four "
+    "independent catches, and passes all 215 mesh checks. The fuse-tube module has KiCad files, a BOM and a browser preview. Physical "
+    "fit and power tests are still pending.")
+image(s, "deckrail-carriers.png", 0.6, 1.8, 3.6, 3.15)
+caption(s, 0.6, 4.98, 3.6, "V1: screw carriers, 1×1 to 1×5")
+image(s, "deckrail-r4-assembly.png", 4.35, 1.8, 4.6, 3.15)
+caption(s, 4.35, 4.98, 4.6, "R4: press-fit cartridge, neighbours stay in")
+image(s, "fusetube-pcb.png", 9.1, 1.8, 3.6, 3.15)
+caption(s, 9.1, 4.98, 3.6, "Fuse-tube module: browser preview")
+bullets(s, 0.6, 5.45, 12.1, 1.5, [
+    ("One bus, one grid: ", "42 mm Gridfinity cells, 6 contacts per cell, no I²C pull-ups on modules"),
+    ("Datasheet-driven: ", "contact gap 0.90 mm (min 0.63 mm) from Harwin S7221-45R; four independent catches; 215 mesh checks pass"),
+    ("Board + bin together: ", "KiCad, BOM, PCBWay settings and a browser preview, generated alongside the mechanics"),
+], size=14, gap=3)
+footer(s)
 
 # 11 ─ Verification ----------------------------------------------------------------------
 s = new_slide("This is the habit that made AI output trustworthy enough to print. The checks are cheap; the render is of the exact "

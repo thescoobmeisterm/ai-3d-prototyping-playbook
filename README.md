@@ -4,6 +4,17 @@ Skills, prompts and scripts from our design.ai talk **"From clicks to prompts"**
 
 ![Inspection sheet rendered by scripts/render_inspection.py](deck/assets/bracket-inspection.png)
 
+## Example projects
+
+1. Reproducing a clock part from photos
+2. InMoov Petit leg modifications
+3. Badgeware Cyberdeck enclosure design
+4. GrowBot saddle (robot-vacuum phone mount)
+5. Image → 3D basketball chair
+6. Cyberdeck circuit cartridges & rails (DeckRail)
+
+See [`examples/`](examples/) for details.
+
 ## The idea in one line
 
 Describe the part → an agent writes the geometry **as code** → the script proves it's a printable solid → headless Blender renders the exact export → print a small fit coupon → put what you learned back into a **skill**.
