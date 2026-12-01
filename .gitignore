@@ -1,0 +1,6 @@
+out/
+__pycache__/
+*.blend1
+deck/render/
+.venv/
+scripts/examples/*.stl
