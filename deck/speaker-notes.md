@@ -10,7 +10,7 @@ No. The prompt starts a loop. The useful result is an editable generator, an exp
 ## Six real projects, made by describing them
 **Talking points**
 - Group the examples by what we started with: photos for the clock, existing meshes for InMoov, reference geometry for the Cyberdeck, and a mechanical interface for the rails.
-- The saddle shows the difference between getting something to fit on paper and getting it to look right. The chair is a separate image-to-3D example; its assets and tool details are still pending.
+- The saddle shows the difference between getting something to fit on paper and getting it to look right. The chair follows a separate route: generated image, generated mesh, slicer coloring, and a photographed physical print.
 **Likely question: Are these all printed and field-tested?**
 No. Most of what’s shown is prototype evidence. A render, a passing mesh check, a successful print, and a part that works in service are four different claims.
 
@@ -45,7 +45,7 @@ For the bracket demo: Python through uv, the repo scripts, and Blender for rende
 ## Which AI models to use, by job
 **Talking points**
 - Pick for the bottleneck: image understanding for photos and shape review; reliable tool use for writing, running, and debugging the generator; a smaller model for narrow, reviewable tasks.
-- The model names are examples from our work, not a ranking. Codex and Hermes are agent environments, not model names. The chair’s generator is not confirmed in the deck.
+- The model names are examples from our work, not a ranking. Codex and Hermes are agent environments, not model names. The chair used ChatGPT Image for the concept and Hyper3D Rodin for the mesh.
 **Likely question: How would I compare two models?**
 Give both the same measured part, untouched reference files, and pass/fail criteria. Compare the exported geometry, assumption reporting, whether the checks actually ran, and how much correction each needed.
 
@@ -84,12 +84,12 @@ Check the cap against the modeled switch location and test its travel envelope i
 **Likely question: Why not trust the manufacturer’s case dimensions?**
 The published thickness can be a maximum across the whole case. The coupon tests the local section that goes into the slot. Once it fits, test adhesion and stability separately.
 
-## Basketball chair: from a picture to a model
+## Basketball chair: from prompt to print
 **Talking points**
-- Flag this as a placeholder if the source image and output are still missing. Don’t identify a generator, claim cleanup steps were performed, or imply anyone can sit on the result.
-- Explain how you’d evaluate an image-derived mesh: compare the silhouette, check the unseen side, set units and scale, and inspect thickness and topology for the intended use.
-**Likely question: Is image-to-3D better than scripted CAD?**
-It’s useful when the goal is a recognizable shape or concept asset. For exact interfaces, use measured geometry. A functional full-size chair would also need separate structural validation.
+- The original ChatGPT prompt mapped one hoop feature to each chair feature: the net became the legs, the rim the seat, and the backboard the back. Show how that silhouette carries through to the Rodin mesh.
+- The concept image went directly into Hyper3D’s Rodin workspace. Then the maker assigned colors in Anycubic Slicer and printed it. The last two images are photos of the actual print, not slicer screenshots. The plush photo shows its scale and use.
+**Likely question: Did Rodin also do the coloring or did this use Blender MCP?**
+No. Rodin made the geometry from the ChatGPT image. The maker assigned the print colors in Anycubic Slicer. This project did not use Blender MCP; it produced a miniature, not load-bearing furniture.
 
 ## Cyberdeck circuit cartridges & rails
 **Talking points**

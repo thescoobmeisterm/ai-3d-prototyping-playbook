@@ -19,7 +19,11 @@ Screw-fastened armour for the Pimoroni Tufty, Badger and Blinky 2350, styled aft
 A phone mount for a robot vacuum. v1 fitted but looked like a blob; v2 is a Western saddle (horn, pommel, cantle, skirts) at 122 × 75.4 × 57.5 mm. Print the slot coupon first.
 
 ## 5. Image → 3D basketball chair
-_Renders coming. Add `deck/assets/basketball-chair.png` and `basketball-chair-source.png`._
+![Finished basketball chair print](../deck/assets/basketball-chair-colored-print.jpg)
+
+ChatGPT Image generated a concept from the prompt below. The image went into [Hyper3D’s Rodin workspace](https://hyper3d.ai/workspace/rodin) to generate the mesh. The maker assigned colors in Anycubic Slicer, then printed the miniature. See the [concept](../deck/assets/basketball-chair-source.jpg), [Rodin mesh](../deck/assets/basketball-chair-mesh.jpg), and [print holding a plush basketball](../deck/assets/basketball-chair-print.jpg).
+
+> Make an image of a 3d printed basketball hoop chair. The net is the legs rim the seat and the backboard the back of the chair
 
 ## 6. Cyberdeck circuit cartridges & rails (DeckRail)
 ![DeckRail R4](../deck/assets/deckrail-r4-assembly.png)

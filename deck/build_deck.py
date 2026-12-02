@@ -149,7 +149,7 @@ tiles = [
     ("inmoov-leg-joints.png", "InMoov legs", "joint & foot mods"),
     ("cyberdeck-tufty.png", "Badgeware Cyberdeck", "armour design"),
     ("growbot-saddle-v2.png", "GrowBot saddle", "robot accessory"),
-    ("basketball-chair.png", "Basketball chair", "image → 3D"),
+    ("basketball-chair-print.jpg", "Basketball chair", "image → print"),
     ("deckrail-r4-assembly.png", "Cartridges & rails", "circuit modules"),
 ]
 tw, th = 3.85, 2.0
@@ -263,7 +263,7 @@ rows = [
     ("Parametric CAD code", "GPT-6.2 Sol / Astra (Codex, Hermes)", "Agentic coding model that runs long tool loops: writes the generator, runs checks and fixes failures."),
     ("Bounded subtasks", "GPT-6.1 Sol subagents", "Faster or cheaper model with a tight spec: measurement sheets, one verifier fix. Parent reviews."),
     ("Vision checks", "Same multimodal agent, every project", "Any multimodal model: read the photo, then review renders of the exported file."),
-    ("Image → 3D", "Basketball chair: image-to-3D generator", "Dedicated generator for organic forms. Treat output as a concept mesh, then verify like any part."),
+    ("Image → 3D", "ChatGPT Image + Rodin 3D", "Dedicated generator for organic forms. Treat output as a concept mesh, then verify like any part."),
     ("Local / free models", "Not used for geometry yet", "Fine for READMEs and summaries. Test on a known part before trusting with CAD."),
 ]
 for i, (job, used, rec) in enumerate(rows):
@@ -370,12 +370,12 @@ progression("Example 4 · robot accessory", "GrowBot saddle: from blob to Wester
 ], "Print the short slot coupon; check adhesion and stability separately.",
    "Fit and appearance are different tests: the V2 brief named the features that make it read as a saddle.")
 
-progression("Example 5 · image → 3D", "Basketball chair: from a picture to a model", "basketball-chair", [
-    ("SOURCE IMAGE", "basketball-chair-source.png", "Original chair image", "Reference image not yet in the deck."),
-    ("GENERATED MESH", "basketball-chair.png", "First 3D result", "Generator and original output not yet documented here."),
-    ("REVISED MESH", "basketball-chair-revised.png", "Revised result", "No cleanup or revised export confirmed."),
-], "A concept mesh does not establish strength or seating safety.",
-   "The chair shows where image-to-3D fits in the talk; the actual input and output assets are still needed.")
+progression("Example 5 · image → 3D → print", "Basketball chair: from prompt to print", "basketball-chair", [
+    ("CHATGPT IMAGE", "basketball-chair-source.jpg", "Generate the concept", "Net for the legs, rim for the seat, backboard for the back."),
+    ("RODIN 3D", "basketball-chair-mesh.jpg", "Turn image into mesh", "The concept image went into Hyper3D’s Rodin workspace."),
+    ("ANYCUBIC SLICER", "basketball-chair-colored-print.jpg", "Assign print colors", "Color was added in the slicer. Shown here on the actual print."),
+], "Finished miniature holding a plush basketball.",
+   "Image generation set the look. Rodin made the geometry. Slicer coloring carried the look into the print.")
 
 progression("Example 6 · circuit hardware", "Cyberdeck circuit cartridges & rails", "deckrail", [
     ("V1 · CAD", "deckrail-carriers.png", "Screw-mounted carriers", "One generator produced five carrier lengths."),
