@@ -313,13 +313,13 @@ footer(s, 7)
 
 # ── Example project slides ──────────────────────────────────────────────────
 
-def progression(kicker, heading, stem, stages, test, takeaway):
+def progression(kicker, heading, stem, stages, test, takeaway, photo_label="Print photo"):
     s = new_slide()
     title(s, kicker, heading)
     photos = (A / f"{stem}-print{ext}" for ext in (".jpg", ".png"))
     photo = next((path for path in photos if path.exists()), None)
     stages = [*stages, ("PHYSICAL CHECK", photo.name if photo else None,
-                       "Print photo" if photo else "No print photo on file", test)]
+                       photo_label if photo else "No print photo on file", test)]
     w = 2.88
     for i, (step, asset, heading, detail) in enumerate(stages):
         x = 0.6 + i * 3.08
@@ -381,8 +381,9 @@ progression("Example 6 · circuit hardware", "Cyberdeck circuit cartridges & rai
     ("V1 · CAD", "deckrail-carriers.png", "Screw-mounted carriers", "One generator produced five carrier lengths."),
     ("R2 → R3 · CAD", "deckrail-r2-r3.jpg", "Pocket revisions", "Compare the cartridge pockets across two revisions."),
     ("R4 · CAD", "deckrail-r4-assembly.png", "Four-catch cartridge", "Check release clearance with neighbouring slots occupied."),
-], "Test a matching 1×1 rail and dummy cartridge before longer rails.",
-   "R4 passed 215 digital checks. Printed latch behavior and electrical contact are separate tests.")
+], "Printed rail and cartridge prototypes. Fit results not documented here.",
+   "R4 passed 215 digital checks. The test prints don’t establish latch reliability or electrical function.",
+   photo_label="Test print photo")
 
 # 11 ─ Verification ----------------------------------------------------------------------
 s = new_slide("This is the habit that made AI output trustworthy enough to print. The checks are cheap; the render is of the exact "

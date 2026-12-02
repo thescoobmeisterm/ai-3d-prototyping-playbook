@@ -29,4 +29,8 @@ ChatGPT Image generated a concept from the prompt below. The image went into [Hy
 ![DeckRail R4](../deck/assets/deckrail-r4-assembly.png)
 Gridfinity-sized circuit cartridges on a 6-wire bus. Version history: screw carriers (V1) → front-press cartridges using Harwin S7221-45R spring contacts and four independent catches (R4, 215 mesh checks pass). The fuse-tube module includes KiCad files, a BOM and a browser preview.
 
+![Physical DeckRail test prints](../deck/assets/deckrail-print.jpg)
+
+Physical rail and cartridge test prints. The exact revision and fit results aren’t documented here.
+
 Add yours: drop a PNG in `deck/assets/` and a section here.

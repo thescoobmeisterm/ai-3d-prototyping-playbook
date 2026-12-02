@@ -94,6 +94,7 @@ No. Rodin made the geometry from the ChatGPT image. The maker assigned the print
 ## Cyberdeck circuit cartridges & rails
 **Talking points**
 - Explain the three separate jobs: mechanical docking and release, spring contact alignment, and electrical connectivity. Point to what changed between screw carriers and the R4 press-fit prototype.
+- Point to the actual test prints: a two-position rail on the left and a separate single-position prototype on the right. The photo documents physical prototypes, not a confirmed revision, fit result, or working circuit.
 - The mesh checks test the modeled geometry. The fuse-tube browser preview is a separate design aid, not evidence of a working assembled circuit.
 **Likely question: Is it ready to fabricate or power up?**
 No. Review the boards in KiCad, verify DRC and fabrication outputs, then test unpowered continuity and isolation on a physical sample. Verify latch material behavior and contact reliability before treating it as a working system.
