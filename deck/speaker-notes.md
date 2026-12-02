@@ -58,8 +58,8 @@ No. It tells the agent what to do. The verifier and the human review tell you wh
 
 ## Reproducing a clock part from photos
 **Talking points**
-- Trace the visible outline, use the 63 mm overall measurement as a scale reference, then script the cam profiles. Use the measurement guide to confirm the dimensions that the photos couldn’t establish.
-- The owner spotted the missing side-entry slot. A revised export and a view aimed at the slot made that change inspectable.
+- Trace the visible outline, use the sticky-note photo to estimate about 63 mm overall, then script the cam profiles. Use the measurement guide to confirm the dimensions that the photos couldn’t establish.
+- The owner spotted the missing side-entry slot. A revised export and a view aimed at the slot made that change inspectable. The owner reported it was a little big, but we don’t have a print photo on this slide.
 **Likely question: Could you reproduce it accurately from one photo?**
 Not reliably. Perspective and hidden features can fool you. Use multiple views, a real measurement to set scale, and caliper readings for the mating features before claiming fit.
 

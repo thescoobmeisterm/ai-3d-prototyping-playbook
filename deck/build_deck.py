@@ -313,134 +313,76 @@ footer(s, 7)
 
 # ── Example project slides ──────────────────────────────────────────────────
 
-def project(kicker, heading, notes):
-    s = new_slide(notes)
+def progression(kicker, heading, stem, stages, test, takeaway):
+    s = new_slide()
     title(s, kicker, heading)
-    return s
+    photos = (A / f"{stem}-print{ext}" for ext in (".jpg", ".png"))
+    photo = next((path for path in photos if path.exists()), None)
+    stages = [*stages, ("PHYSICAL CHECK", photo.name if photo else None,
+                       "Print photo" if photo else "No print photo on file", test)]
+    w = 2.88
+    for i, (step, asset, heading, detail) in enumerate(stages):
+        x = 0.6 + i * 3.08
+        text(s, x, 1.83, w, 0.38, f"0{i+1}  /  {step}", size=12, bold=True, color=AMBER if i == 3 else TEAL)
+        if asset and (A / asset).exists():
+            image(s, asset, x, 2.25, w, 2.78)
+        else:
+            ph = box(s, x, 2.25, w, 2.78, fill=PANEL, line=AMBER if i == 3 else MUTED)
+            if step != "DESIGN BRIEF":
+                ph.line.dash_style = 4
+            placeholder = ("Photo not available" if i == 3 else
+                           "Upright phone\nFlat mount\nWestern saddle" if step == "DESIGN BRIEF" else
+                           "Asset not available")
+            text(s, x + .17, 2.25, w - .34, 2.78, placeholder,
+                 size=16, color=MUTED, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+        text(s, x, 5.12, w, .48, heading, size=16, bold=True)
+        text(s, x, 5.62, w, .72, detail, size=13, color=MUTED)
+    box(s, .6, 6.42, 12.12, .44, fill=PANEL)
+    text(s, .75, 6.48, 11.8, .32, takeaway, size=13, color=INK)
+    footer(s)
 
 
-def facts(s, x, y, w, items, size=15, h=None):
-    """Small labelled fact rows: [(label, value), ...]"""
-    for i, (k, v) in enumerate(items):
-        yy = y + i * 0.62
-        box(s, x, yy, w, 0.54, fill=PANEL)
-        text(s, x + 0.18, yy + 0.09, 1.75, 0.4, k, size=12, bold=True, color=AMBER)
-        text(s, x + 1.95, yy + 0.08, w - 2.05, 0.45, v, size=size - 2)
+progression("Example 1 · clock part", "Reproducing a clock part from photos", "clock", [
+    ("SOURCE PHOTO", "clock-original.jpg", "Original selector", "A standard sticky note provided a rough scale."),
+    ("V1 · CAD", "clock-v1.jpg", "First test-fit model", "Rescaled to ~63 mm; side-entry slot missing."),
+    ("REV 2 · CAD", "clock-r2-mount.jpg", "Mounting slot added", "Revised the recess to match the original’s side-entry slot."),
+], "Size was reported too large; compare it with the original using calipers.",
+   "What changed: the reference photo exposed a missing feature; the fit feedback prompted a measurement guide.")
 
+progression("Example 2 · robotics", "InMoov Petit legs: modifying existing parts", "inmoov", [
+    ("SOURCE STL", "inmoov-joint-source.png", "Existing joint", "Keep original meshes and pivot locations as references."),
+    ("V1 · CAD", "inmoov-foot-v1.png", "First foot design", "Clover footprint, closed toe bracket and 8 mm sole."),
+    ("V2 · CAD", "inmoov-foot-v2.png", "Open toe bracket", "U-shaped opening and 5 mm sole; pivot holes unchanged."),
+], "Test one foot for servo fit and clearance through the ankle’s travel.",
+   "The leg work also included aligned and 90°-twisted joint variants. Passing mesh checks is not a gait test.")
 
-# P1 clock --------------------------------------------------------------------
-s = project("Example 1 · clock part", "Reproducing a clock part from photos",
-    "A chime-selector cam from a clock movement; no drawing exists. Photos plus one caliper measurement (63 mm overall). "
-    "The agent digitised the outline from the most overhead photo, scaled from that one length, swept the cam ramps and built it "
-    "in about 40 lines of Python with manifold3d. Rev 2 happened because the end view showed the mount was a side-entry slot, not "
-    "a blind pocket. The agent also produced a measurement guide so the owner could confirm checkpoints with calipers.")
-image(s, "clock-six-views.png", 0.6, 1.8, 5.4, 4.85)
-image(s, "clock-measure-outline.png", 6.25, 1.8, 6.45, 2.1)
-caption(s, 6.25, 3.93, 6.45, "Generated measurement guide: checkpoints to confirm with calipers.")
-facts(s, 6.25, 4.4, 6.45, [
-    ("Input", "Photos + one measured length (63 mm)"),
-    ("Method", "Outline traced → scaled → cams swept, ~40 lines"),
-    ("Rev 2", "End view showed a side-entry slot, not a pocket"),
-    ("Output", "STL · script · six views · measurement sheet"),
-])
-footer(s)
+progression("Example 3 · enclosure design", "Badgeware Cyberdeck: armour for three boards", "cyberdeck", [
+    ("CONCEPT IMAGE", "cyberdeck-concept.jpg", "Enclosure concept", "The look came from the concept; dimensions came from the boards."),
+    ("V1 · CAD", "cyberdeck-v1.png", "Common fit frame", "A plain frame to establish the hardware envelope."),
+    ("V2 · CAD", "cyberdeck-tufty.png", "Device-specific armour", "Board-specific fronts, button access and a shared rear tray."),
+], "Check board fit first, then press and release every button.",
+   "Three board references cleared the digital overlap checks; real button feel and fit still need testing.")
 
-# P2 InMoov ------------------------------------------------------------------
-s = project("Example 2 · robotics", "InMoov Petit legs: modifying existing parts",
-    "Starting from the published InMoov Petit STLs. Leg joints: the agent kept the original lower-arm (28.17 mm) and upper-arm "
-    "(19.28 mm) tops at source scale, fused them into a 42×42 mm bridge, and made an aligned and a 90°-twisted version; both are "
-    "single solids with zero non-manifold edges. Feet: v1 then v2 (open the toe bracket, thinner 5 mm sole) keeping the original "
-    "pivot ears. Same render script for both, so revisions compare like-for-like. Not yet walk-tested.")
-image(s, "inmoov-joint-source.png", 0.6, 1.8, 4.0, 2.75)
-caption(s, 0.6, 4.58, 4.0, "1 · Inspect the untouched source joint")
-image(s, "inmoov-leg-joints.png", 4.75, 1.8, 4.0, 2.75)
-caption(s, 4.75, 4.58, 4.0, "2 · Aligned vs 90°-twisted joint")
-image(s, "inmoov-foot-v1.png", 8.9, 1.8, 1.95, 2.75)
-image(s, "inmoov-foot-v2.png", 10.75, 1.8, 1.95, 2.75)
-caption(s, 8.9, 4.58, 3.8, "3 · Foot v1 → v2")
-bullets(s, 0.6, 5.05, 12.1, 1.9, [
-    ("Source files stay read-only: ", "measure bounds, bodies and pivot holes before touching anything"),
-    ("Keep the interfaces: ", "servo-hole spacing and pivot ears untouched; only the contour or rotation changes"),
-    ("Label the limits: ", "a printable mesh isn't a walking robot. Gait, load and servo torque get tested separately"),
-], size=15, gap=4)
-footer(s)
+progression("Example 4 · robot accessory", "GrowBot saddle: from blob to Western saddle", "growbot", [
+    ("DESIGN BRIEF", "growbot-source.png", "Hold a cased phone", "Use the case dimensions and a flat mounting surface."),
+    ("V1 · CAD", "growbot-saddle-v1.png", "Early mount", "A simple form with the phone slot doing most of the visual work."),
+    ("V2 · CAD", "growbot-saddle-v2-phone.png", "Western saddle", "Added a horn, pommel, cantle and skirts."),
+], "Print the short slot coupon; check adhesion and stability separately.",
+   "Fit and appearance are different tests: the V2 brief named the features that make it read as a saddle.")
 
-# P3 Cyberdeck -----------------------------------------------------------------
-s = project("Example 3 · enclosure design", "Badgeware Cyberdeck: armour for three boards",
-    "Screw-fastened replacement armour for the Pimoroni Badgeware Tufty, Badger and Blinky 2350, styled after a rugged concept image. "
-    "V1 was a fit-development frame with one universal front; V2 adds device-specific fronts, captive button caps, a shared rear tray, "
-    "yellow armour plates and engraved lettering. Verification: 344,930 reference-surface samples across all three boards with zero "
-    "penetration, plus exact booleans. The concept's nine fictional buttons were replaced by the real five, and the USB port moved to the real side.")
-image(s, "cyberdeck-v1.png", 0.6, 1.8, 3.6, 3.3)
-caption(s, 0.6, 5.13, 3.6, "V1: fit-development frame")
-image(s, "cyberdeck-tufty.png", 4.35, 1.8, 4.3, 3.3)
-caption(s, 4.35, 5.13, 4.3, "V2: Tufty installed")
-image(s, "cyberdeck-rear.png", 8.8, 1.8, 3.9, 3.3)
-caption(s, 8.8, 5.13, 3.9, "V2: shared rear tray")
-bullets(s, 0.6, 5.6, 12.1, 1.4, [
-    ("Concept → real constraints: ", "the 9 buttons in the art became the board's real 5; USB-C on the side where it actually is"),
-    ("Proved, not eyeballed: ", "344,930 surface samples, zero penetration across all 3 boards; ports and buttons kept open"),
-], size=15, gap=4)
-footer(s)
+progression("Example 5 · image → 3D", "Basketball chair: from a picture to a model", "basketball-chair", [
+    ("SOURCE IMAGE", "basketball-chair-source.png", "Original chair image", "Reference image not yet in the deck."),
+    ("GENERATED MESH", "basketball-chair.png", "First 3D result", "Generator and original output not yet documented here."),
+    ("REVISED MESH", "basketball-chair-revised.png", "Revised result", "No cleanup or revised export confirmed."),
+], "A concept mesh does not establish strength or seating safety.",
+   "The chair shows where image-to-3D fits in the talk; the actual input and output assets are still needed.")
 
-# P4 GrowBot --------------------------------------------------------------------
-s = project("Example 4 · robot accessory", "GrowBot saddle: from blob to Western saddle",
-    "A phone mount that makes our robot vacuum look like it's wearing a saddle. The agent identified the exact case from a screenshot "
-    "and used manufacturer dimensions. v1 fitted fine but looked like a blob. The brief was rewritten (pommel, cantle, skirts, horn) and "
-    "v2 was regenerated parametrically: 122 × 75.4 × 57.5 mm, one solid. A short slot coupon is printed first. Adhesion and stability "
-    "while the robot moves are not tested yet.")
-image(s, "growbot-saddle-v1.png", 0.6, 1.8, 2.9, 3.35)
-caption(s, 0.6, 5.18, 2.9, "v1: fits, but it's a blob")
-image(s, "growbot-saddle-v2-phone.png", 3.65, 1.8, 4.6, 3.35)
-caption(s, 3.65, 5.18, 4.6, "v2: horn, pommel, cantle, skirts")
-facts(s, 8.45, 1.8, 4.25, [
-    ("Input", "Screenshot of the phone case"),
-    ("Dims", "Manufacturer spec, not packaging"),
-    ("Fit", "8 mm slot coupon printed first"),
-    ("v2", "122 × 75.4 × 57.5 mm, one solid"),
-    ("Mount", "Flat base, removable foam tape"),
-], size=14)
-bullets(s, 0.6, 5.7, 12.1, 1.2, [
-    ("Lesson: ", "visual fidelity is its own acceptance test. Write the look (horn, cantle, skirts) into the brief, not just the fit"),
-], size=15)
-footer(s)
-
-# P5 Basketball chair ---------------------------------------------------------
-s = project("Example 5 · image → 3D", "Basketball chair: from a picture to a model",
-    "TODO: fill in the tool used for image-to-3D generation and the actual steps/numbers. Add renders as "
-    "deck/assets/basketball-chair.png (and basketball-chair-source.png for the input image), then rebuild the deck.")
-media(s, "basketball-chair-source.png", 0.6, 1.8, 3.9, 4.0, "Source image")
-arr = s.shapes.add_shape(MSO_SHAPE.RIGHT_ARROW, Inches(4.65), Inches(3.55), Inches(0.5), Inches(0.5))
-arr.fill.solid(); arr.fill.fore_color.rgb = AMBER; arr.line.fill.background()
-media(s, "basketball-chair.png", 5.3, 1.8, 4.2, 4.0, "Generated chair")
-bullets(s, 9.75, 1.85, 3.0, 4.2, [
-    ("Image → mesh ", "with an image-to-3D model"),
-    ("Clean up: ", "repair, scale to real size"),
-    ("Verify: ", "watertight, one body"),
-    ("Render ", "the exact export"),
-], size=15)
-caption(s, 0.6, 5.9, 12.1, "Concept-first workflow: generate the form from a picture, then make it physically real with the same checks.", size=14)
-footer(s)
-
-# P6 Cartridges & rails ----------------------------------------------------------
-s = project("Example 6 · circuit hardware", "Cyberdeck circuit cartridges & rails",
-    "DeckRail: Gridfinity-sized circuit cartridges on a 6-wire bus (GND, 5V, SDA, SCL, INT, SPARE). V1 was screw-mounted bench carriers "
-    "in five lengths (1×1 to 1×5) from one generator. The requirement then changed: cartridges must press straight onto the rail front "
-    "without disturbing neighbours. R4 uses Harwin S7221-45R spring contacts (0.90 mm working height from the datasheet) and four "
-    "independent catches, and passes all 215 mesh checks. The fuse-tube module has KiCad files, a BOM and a browser preview. Physical "
-    "fit and power tests are still pending.")
-image(s, "deckrail-carriers.png", 0.6, 1.8, 3.6, 3.15)
-caption(s, 0.6, 4.98, 3.6, "V1: screw carriers, 1×1 to 1×5")
-image(s, "deckrail-r4-assembly.png", 4.35, 1.8, 4.6, 3.15)
-caption(s, 4.35, 4.98, 4.6, "R4: press-fit cartridge, neighbours stay in")
-image(s, "fusetube-pcb.png", 9.1, 1.8, 3.6, 3.15)
-caption(s, 9.1, 4.98, 3.6, "Fuse-tube module: browser preview")
-bullets(s, 0.6, 5.45, 12.1, 1.5, [
-    ("One bus, one grid: ", "42 mm Gridfinity cells, 6 contacts per cell, no I²C pull-ups on modules"),
-    ("Datasheet-driven: ", "contact gap 0.90 mm (min 0.63 mm) from Harwin S7221-45R; four independent catches; 215 mesh checks pass"),
-    ("Board + bin together: ", "KiCad, BOM, PCBWay settings and a browser preview, generated alongside the mechanics"),
-], size=14, gap=3)
-footer(s)
+progression("Example 6 · circuit hardware", "Cyberdeck circuit cartridges & rails", "deckrail", [
+    ("V1 · CAD", "deckrail-carriers.png", "Screw-mounted carriers", "One generator produced five carrier lengths."),
+    ("R2 → R3 · CAD", "deckrail-r2-r3.jpg", "Pocket revisions", "Compare the cartridge pockets across two revisions."),
+    ("R4 · CAD", "deckrail-r4-assembly.png", "Four-catch cartridge", "Check release clearance with neighbouring slots occupied."),
+], "Test a matching 1×1 rail and dummy cartridge before longer rails.",
+   "R4 passed 215 digital checks. Printed latch behavior and electrical contact are separate tests.")
 
 # 11 ─ Verification ----------------------------------------------------------------------
 s = new_slide("This is the habit that made AI output trustworthy enough to print. The checks are cheap; the render is of the exact "
