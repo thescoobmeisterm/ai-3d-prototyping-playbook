@@ -591,5 +591,26 @@ text(s, 0.7, 3.35, 6.6, 0.8, "Questions, ideas, parts you want to see built?", s
 box(s, 0.7, 4.5, 0.08, 0.9, fill=AMBER, shape=MSO_SHAPE.RECTANGLE)
 text(s, 0.95, 4.45, 6.6, 1.0, [[("Skills · prompts · scripts", {"bold": True, "size": 18})], [(REPO, {"color": TEAL, "size": 13, "font": MONO})]])
 
+# Keep the editable presenter guide and the embedded notes in sync.
+import re
+from unicodedata import normalize
+
+
+def compact(text):
+    return ' '.join(normalize('NFC', text).split())
+
+
+notes_source = (HERE / 'speaker-notes.md').read_text(encoding='utf-8')
+notes_sections = re.split(r'^## (.+)$', notes_source, flags=re.MULTILINE)
+notes = list(zip(notes_sections[1::2], notes_sections[2::2]))
+if len(notes) != len(prs.slides):
+    raise ValueError(f'Expected {len(prs.slides)} speaker-note sections, got {len(notes)}')
+for slide, (heading, body) in zip(prs.slides, notes):
+    slide_texts = {compact(shape.text) for shape in slide.shapes if shape.has_text_frame}
+    if compact(heading) not in slide_texts:
+        raise ValueError(f'Speaker notes are out of sync at {heading!r}')
+    body = re.sub(r'\*\*(.*?)\*\*', r'\1', body.strip())
+    slide.notes_slide.notes_text_frame.text = body
+
 prs.save(OUT)
 print(f"wrote {OUT} with {len(prs.slides)} slides")

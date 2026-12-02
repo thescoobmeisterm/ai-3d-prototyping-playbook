@@ -1,0 +1,148 @@
+# Design.ai speaker notes
+
+## From clicks to prompts
+**Talking points**
+- Open on the Cyberdeck: “The AI didn’t hand us this enclosure. It wrote the geometry, ran the checks, and gave us something we could revise.”
+- The difference is not manual versus automatic. It’s whether you can explain, rebuild, and check the part after the first version.
+**Likely question: Is this prompt-to-STL in one shot?**
+No. The prompt starts a loop. The useful result is an editable generator, an exported part, and evidence that says what passed and what still needs a real-world test.
+
+## Six real projects, made by describing them
+**Talking points**
+- Group the examples by what we started with: photos for the clock, existing meshes for InMoov, reference geometry for the Cyberdeck, and a mechanical interface for the rails.
+- The saddle shows the difference between getting something to fit on paper and getting it to look right. The chair is a separate image-to-3D example; its assets and tool details are still pending.
+**Likely question: Are these all printed and field-tested?**
+No. Most of what’s shown is prototype evidence. A render, a passing mesh check, a successful print, and a part that works in service are four different claims.
+
+## Modeling by hand in Tinkercad & Blender
+**Talking points**
+- Walk through a simple bracket: place a box, add a hole, align, subtract, and export. The hand-placed scene is a teaching illustration, not a historic screenshot.
+- Manual tools still make sense for a quick sketch. Our pain point was replaying a sequence of changes and explaining which dimensions mattered.
+**Likely question: Can’t regular CAD already do parametric modeling?**
+Yes. This is not a claim that AI invented parametric CAD. The change is that an agent can draft and run the generator from a brief, and we can review it alongside the checks.
+
+## Describe → script → verify → render → print
+**Talking points**
+- Start with units, dimensions and their sources, the mating part, assembly direction, and what must not change.
+- Ask for named parameters, a fresh STL, a verifier that reloads it, and render views that expose the critical features. Test the smallest usable interface first.
+**Likely question: What if a dimension is missing?**
+Ask for it if it controls fit or function. Otherwise label the estimate and keep it adjustable. A photo can guide shape; it cannot establish hidden depths or tolerances.
+
+## What actually changed
+**Talking points**
+- Use the “change a size” row: change the parameter, rebuild, compare with the previous export, and rerun the same checks.
+- Preserve the original inputs. Save the generator, parameter values, and evidence together so the next person can see what changed.
+**Likely question: How much time does it save?**
+We don’t have a controlled timing comparison. The clearest benefit is repeatability: changing a parameter and rerunning a check is easier than reconstructing the original sequence of edits.
+
+## Small, boring, composable tools
+**Talking points**
+- Distinguish the agent (which reads instructions and runs tools), the model (which proposes and reasons), and the geometry tools (which actually create or check the part).
+- Use Python geometry libraries for measured solids and Blender scripts for selected geometry operations and inspection renders. Use native EDA tools for PCB sign-off.
+**Likely question: What’s the minimum setup?**
+For the bracket demo: Python through uv, the repo scripts, and Blender for renders. You can run the demo without any AI account or Blender MCP.
+
+## Which AI models to use, by job
+**Talking points**
+- Pick for the bottleneck: image understanding for photos and shape review; reliable tool use for writing, running, and debugging the generator; a smaller model for narrow, reviewable tasks.
+- The model names are examples from our work, not a ranking. Codex and Hermes are agent environments, not model names. The chair’s generator is not confirmed in the deck.
+**Likely question: How would I compare two models?**
+Give both the same measured part, untouched reference files, and pass/fail criteria. Compare the exported geometry, assumption reporting, whether the checks actually ran, and how much correction each needed.
+
+## Every failed print becomes a rule
+**Talking points**
+- A prompt gives this part’s brief; a skill carries reusable procedure and failure checks; a script executes the procedure.
+- Use a concrete lesson: “Check the part from the insertion direction” is more reusable than “Fix the slot on this clock part.” A review catch can become a rule even if nothing was printed.
+**Likely question: Can a skill guarantee the model follows it?**
+No. It tells the agent what to do. The verifier and the human review tell you whether it happened.
+
+## Reproducing a clock part from photos
+**Talking points**
+- Trace the visible outline, use the 63 mm overall measurement as a scale reference, then script the cam profiles. Use the measurement guide to confirm the dimensions that the photos couldn’t establish.
+- The owner spotted the missing side-entry slot. A revised export and a view aimed at the slot made that change inspectable.
+**Likely question: Could you reproduce it accurately from one photo?**
+Not reliably. Perspective and hidden features can fool you. Use multiple views, a real measurement to set scale, and caliper readings for the mating features before claiming fit.
+
+## InMoov Petit legs: modifying existing parts
+**Talking points**
+- Start from an untouched reference mesh. Show the aligned and rotated joint variants, then the foot revision: the toe side opens and the sole goes from 8 mm to 5 mm while the pivot holes stay in place.
+- Compare versions with the same camera, then check the features numerically. A picture alone won’t show a small pivot shift.
+**Likely question: Does passing the mesh checks mean it will walk?**
+No. Check servo fit and joint travel on the physical assembly before load or gait trials. Mesh checks don’t establish strength, torque margin, or stability.
+
+## Badgeware Cyberdeck: armour for three boards
+**Talking points**
+- Use the concept for the look; use the board models for the dimensions. Point to the real USB location and the move from a common fit frame to device-specific fronts.
+- The checks found no penetration against the modeled board references. They did not measure how a printed button feels.
+**Likely question: How did you check button clearance?**
+Check the cap against the modeled switch location and test its travel envelope in CAD. On the assembled print, test that every button presses, registers, and springs back without sticking.
+
+## GrowBot saddle: from blob to Western saddle
+**Talking points**
+- Separate the mechanical brief (phone case, slot, flat base) from the visual brief (horn, pommel, cantle, skirts). Show what changed in the brief, then point to those features in the render.
+- Use the case spec for the starting envelope and a slot coupon for the actual bottom thickness and fit. Don’t describe V1 or V2 as motion-tested.
+**Likely question: Why not trust the manufacturer’s case dimensions?**
+The published thickness can be a maximum across the whole case. The coupon tests the local section that goes into the slot. Once it fits, test adhesion and stability separately.
+
+## Basketball chair: from a picture to a model
+**Talking points**
+- Flag this as a placeholder if the source image and output are still missing. Don’t identify a generator, claim cleanup steps were performed, or imply anyone can sit on the result.
+- Explain how you’d evaluate an image-derived mesh: compare the silhouette, check the unseen side, set units and scale, and inspect thickness and topology for the intended use.
+**Likely question: Is image-to-3D better than scripted CAD?**
+It’s useful when the goal is a recognizable shape or concept asset. For exact interfaces, use measured geometry. A functional full-size chair would also need separate structural validation.
+
+## Cyberdeck circuit cartridges & rails
+**Talking points**
+- Explain the three separate jobs: mechanical docking and release, spring contact alignment, and electrical connectivity. Point to what changed between screw carriers and the R4 press-fit prototype.
+- The mesh checks test the modeled geometry. The fuse-tube browser preview is a separate design aid, not evidence of a working assembled circuit.
+**Likely question: Is it ready to fabricate or power up?**
+No. Review the boards in KiCad, verify DRC and fabrication outputs, then test unpowered continuity and isolation on a physical sample. Verify latch material behavior and contact reliability before treating it as a working system.
+
+## No STL leaves without proof
+**Talking points**
+- Reopen the STL from disk. Check bounds, positive volume, watertightness, and the expected number of bodies. Render that exact file with fixed camera views.
+- Then check the specific interface: gap, insertion path, access, or retained features. Use the slicer and a coupon for the physical process.
+**Likely question: What does watertight mean, and what doesn’t it prove?**
+It means the mesh is closed. It does not prove correct millimeter scale, printability on a given machine, strength, or a good fit. Check those separately.
+
+## Scripts today, Blender MCP next
+**Talking points**
+- The documented Blender work used Python scripts run headless. Blender MCP was not used on these examples.
+- A future live connection could help inspect the current scene and iterate on camera, material, and lighting choices. Keep a script as the reproducible record of anything delivered.
+**Likely question: Do I need MCP to follow the talk or run the demo?**
+No. MCP is optional and future-facing here. The demo uses the command-line Blender executable and the repo script.
+
+## Four prompts that cover most of our work
+**Talking points**
+- Try this prompt structure: “Here’s what I have, here’s what must change, here’s what must stay fixed, and here’s how we’ll check.”
+- Ask for the generator, export, assumptions and checks. For revisions, name the exact interface to preserve instead of saying “make it fit better.”
+**Likely question: What if the first result looks wrong?**
+Show the view where the mismatch is visible. Name the feature and ask for a narrow revision with a before/after comparison. If it’s a dimension problem, measure it rather than arguing from the render.
+
+## Three commands from idea to inspection sheet
+**Talking points**
+- Run the README commands from the repo root: generate the bracket, check the exported STL, and render it. Use the README for the full dependency list.
+- Change the width, save to a new filename, and compare the reported extents. Keep the repo’s pre-rendered sheet ready if the live render takes too long.
+**Likely question: Do I need to understand all the Python?**
+Start with the CLI parameters and the JSON check report. For real parts, have someone review the generator and the critical checks; don’t rely on a green report you can’t explain.
+
+## What AI is great at — and where humans still matter
+**Talking points**
+- The agent is useful for generating alternatives, writing scripts, and repeating checks. The owner supplies intent, confirms dimensions, and signs off on the part.
+- When things go wrong, distinguish a bad input, a bad model, and a print/process issue. Each needs a different fix.
+**Likely question: What prevents an agent from checking the wrong thing?**
+Use checks tied to the real interface and the exported file. Review the check itself, not just its result. For critical parts, use independent review and physical tests.
+
+## Skills, prompts & scripts — in one repo
+**Talking points**
+- Start with the bracket, then pick a prompt template and pair it with the relevant skill. The deck source and these notes are versioned alongside them.
+- The repo is private unless access changes before the talk. Don’t tell the room it’s publicly accessible without checking.
+**Likely question: What’s the most helpful contribution?**
+A real failure mode with a small example: the prompt, a sanitized input, what broke, and one rule or check that would have caught it.
+
+## Questions, ideas, parts you want to see built?
+**Talking points**
+- Close with a practical first project: a bracket with one measured interface, one tunable dimension, and one test you can run cheaply.
+- If someone brings a part idea, ask what it mates with and what would count as success before talking about tools.
+**Likely question: What should I take away if I only remember one thing?**
+Use AI to produce something you can rerun and check. Keep the generator, inspect the exported part, and measure the real fit before calling it done.
