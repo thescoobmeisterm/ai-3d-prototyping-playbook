@@ -80,7 +80,7 @@ Check the cap against the modeled switch location and test its travel envelope i
 ## GrowBot saddle: from blob to Western saddle
 **Talking points**
 - Separate the mechanical brief (phone case, slot, flat base) from the visual brief (horn, pommel, cantle, skirts). Show what changed in the brief, then point to those features in the render.
-- Use the case spec for the starting envelope and a slot coupon for the actual bottom thickness and fit. Don’t describe V1 or V2 as motion-tested.
+- Use the case spec for the starting envelope and a slot coupon for the actual bottom thickness and fit. The final panel shows the printed saddle holding GrowBot on the moving vacuum. The short clip loops in PowerPoint Slide Show; the PDF uses a still. This demonstration does not establish long-term adhesion or stability.
 **Likely question: Why not trust the manufacturer’s case dimensions?**
 The published thickness can be a maximum across the whole case. The coupon tests the local section that goes into the slot. Once it fits, test adhesion and stability separately.
 

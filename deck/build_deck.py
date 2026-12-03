@@ -308,18 +308,43 @@ footer(s, 7)
 
 # ── Example project slides ──────────────────────────────────────────────────
 
-def progression(kicker, heading, stem, stages, test, takeaway, photo_label="Print photo"):
+def looping_video(slide, stem, x, y, w, h):
+    from pptx.oxml.ns import qn
+
+    poster = A / f"{stem}-poster.jpg"
+    with Image.open(poster) as im:
+        iw, ih = im.size
+    scale = min((w - .16) / iw, (h - .16) / ih)
+    vw, vh = iw * scale, ih * scale
+    box(slide, x, y, w, h, fill=PANEL2)
+    movie = slide.shapes.add_movie(
+        str(A / f"{stem}-demo.mp4"), Inches(x + (w - vw) / 2), Inches(y + (h - vh) / 2),
+        Inches(vw), Inches(vh), poster_frame_image=str(poster), mime_type="video/mp4",
+    )
+    for media in slide._element.iter(qn("p:cMediaNode")):
+        target = media.find(f"{qn('p:tgtEl')}/{qn('p:spTgt')}")
+        if target is not None and target.get("spid") == str(movie.shape_id):
+            timing = media.find(qn("p:cTn"))
+            timing.set("repeatCount", "indefinite")
+            timing.find(f"{qn('p:stCondLst')}/{qn('p:cond')}").set("delay", "0")
+            return
+    raise RuntimeError("Embedded video timing node not found")
+
+
+def progression(kicker, heading, stem, stages, test, takeaway, photo_label="Print photo", video=None):
     s = new_slide()
     title(s, kicker, heading)
     photos = (A / f"{stem}-print{ext}" for ext in (".jpg", ".png"))
     photo = next((path for path in photos if path.exists()), None)
     stages = [*stages, ("PHYSICAL CHECK", photo.name if photo else None,
-                       photo_label if photo else "No print photo on file", test)]
+                       "Video · on the vacuum" if video else photo_label if photo else "No print photo on file", test)]
     w = 2.88
     for i, (step, asset, heading, detail) in enumerate(stages):
         x = 0.6 + i * 3.08
         text(s, x, 1.83, w, 0.38, f"0{i+1}  /  {step}", size=12, bold=True, color=AMBER if i == 3 else TEAL)
-        if asset and (A / asset).exists():
+        if i == 3 and video:
+            looping_video(s, video, x, 2.25, w, 2.78)
+        elif asset and (A / asset).exists():
             image(s, asset, x, 2.25, w, 2.78)
         else:
             ph = box(s, x, 2.25, w, 2.78, fill=PANEL, line=AMBER if i == 3 else MUTED)
@@ -362,8 +387,8 @@ progression("Example 4 · robot accessory", "GrowBot saddle: from blob to Wester
     ("DESIGN BRIEF", "growbot-source.png", "Hold a cased phone", "Use the case dimensions and a flat mounting surface."),
     ("V1 · CAD", "growbot-saddle-v1.png", "Early mount", "A simple form with the phone slot doing most of the visual work."),
     ("V2 · CAD", "growbot-saddle-v2-phone.png", "Western saddle", "Added a horn, pommel, cantle and skirts."),
-], "Print the short slot coupon; check adhesion and stability separately.",
-   "Fit and appearance are different tests: the V2 brief named the features that make it read as a saddle.")
+], "Printed saddle holds GrowBot on the moving vacuum.",
+   "The clip shows the saddle in use; it does not establish long-term adhesion or stability.", video="growbot-saddle")
 
 progression("Example 5 · image → 3D → print", "Basketball chair: from prompt to print", "basketball-chair", [
     ("CHATGPT IMAGE", "basketball-chair-source.jpg", "Generate the concept", "Net for the legs, rim for the seat, backboard for the back."),
