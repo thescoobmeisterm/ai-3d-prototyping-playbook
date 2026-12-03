@@ -380,6 +380,20 @@ progression("Example 6 · circuit hardware", "Cyberdeck circuit cartridges & rai
    "R4 passed 215 digital checks. The test prints don’t establish latch reliability or electrical function.",
    photo_label="Test print photo")
 
+# DeckRail electronics detail --------------------------------------------------------
+s = new_slide()
+title(s, "Example 6 · electronics detail", "DeckRail: the two boards behind the dock",
+      "Copper inspection views rendered from the native KiCad board files.")
+for x, asset, heading, detail in [
+    (0.6, "deckrail-pcb-rail.png", "Rail PCB · top copper", "Six spring-contact footprints and solder/test lands."),
+    (6.8, "deckrail-pcb-rear.png", "Cartridge PCB · bottom copper", "Six exposed mating pads. This view is mirrored; pin assignments stay the same."),
+]:
+    image(s, asset, x, 2.25, 5.92, 3.15)
+    text(s, x, 5.57, 5.92, 0.43, heading, size=20, bold=True)
+    text(s, x, 6.05, 5.92, 0.65, detail, size=15, color=MUTED)
+caption(s, 0.6, 6.75, 12.1, "Unpowered contact prototypes · not fabrication plots or evidence of a powered test.", color=AMBER)
+footer(s)
+
 # 11 ─ Verification ----------------------------------------------------------------------
 s = new_slide("This is the habit that made AI output trustworthy enough to print. The checks are cheap; the render is of the exact "
               "exported file, never a separate preview model. And we label anything not physically tested as unverified.")

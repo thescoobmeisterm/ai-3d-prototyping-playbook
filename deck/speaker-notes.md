@@ -99,6 +99,13 @@ No. Rodin made the geometry from the ChatGPT image. The maker assigned the print
 **Likely question: Is it ready to fabricate or power up?**
 No. Review the boards in KiCad, verify DRC and fabrication outputs, then test unpowered continuity and isolation on a physical sample. Verify latch material behavior and contact reliability before treating it as a working system.
 
+## DeckRail: the two boards behind the dock
+**Talking points**
+- On the rail side, six spring contacts are meant to meet six flat pads on the cartridge side. These are views of the copper geometry from the actual board files; they do not show installed components.
+- The cartridge view is from underneath, so the order looks reversed on screen. The electrical pin assignments haven’t changed. These boards were designed for unpowered contact testing.
+**Likely question: Did KiCad validate these boards for fabrication?**
+No. The images were rendered from the native KiCad layout data for inspection, not produced as fabrication plots. Native KiCad DRC, fabrication review, and physical continuity and isolation tests are still separate steps.
+
 ## No STL leaves without proof
 **Talking points**
 - Point to the InMoov Petit foot V2 inspection sheet. The U-shaped toe opening and pivot holes are visible from different angles.

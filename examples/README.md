@@ -33,4 +33,6 @@ Gridfinity-sized circuit cartridges on a 6-wire bus. Version history: screw carr
 
 Physical rail and cartridge test prints. The exact revision and fit results aren’t documented here.
 
+Copper inspection renders from the unpowered prototype’s native KiCad files: [rail PCB, top](../deck/assets/deckrail-pcb-rail.png) and [cartridge PCB, bottom](../deck/assets/deckrail-pcb-rear.png). These are not fabrication plots.
+
 Add yours: drop a PNG in `deck/assets/` and a section here.
