@@ -528,7 +528,10 @@ footer(s, 16)
 
 # 17 ─ Thanks ----------------------------------------------------------------------
 s = new_slide("Thank the audience; invite questions; point at the repo again.")
-image(s, "cyberdeck-v2-sheet.png", 7.6, 0.6, 5.2, 6.3, frame=False)
+qr = image(s, "repo-qr.png", 8.15, 1.30, 4.35, 4.35, frame=False)
+qr.click_action.hyperlink.address = "https://" + REPO
+text(s, 8.15, 5.88, 4.35, 0.5, "Scan to open the GitHub repo", size=18,
+     bold=True, align=PP_ALIGN.CENTER)
 text(s, 0.7, 2.0, 6.8, 1.4, "Thanks!", size=64, bold=True)
 text(s, 0.7, 3.35, 6.6, 0.8, "Questions, ideas, parts you want to see built?", size=22, color=MUTED)
 box(s, 0.7, 4.5, 0.08, 0.9, fill=AMBER, shape=MSO_SHAPE.RECTANGLE)

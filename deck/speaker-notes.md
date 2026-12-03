@@ -137,12 +137,13 @@ Use checks tied to the real interface and the exported file. Review the check it
 ## Skills, prompts & scripts — in one repo
 **Talking points**
 - Start with the bracket, then pick a prompt template and pair it with the relevant skill. The deck source and these notes are versioned alongside them.
-- The repo is private unless access changes before the talk. Don’t tell the room it’s publicly accessible without checking.
+- The repo is public. The next slide has a QR code that opens the GitHub repository without a sign-in.
 **Likely question: What’s the most helpful contribution?**
 A real failure mode with a small example: the prompt, a sanitized input, what broke, and one rule or check that would have caught it.
 
 ## Questions, ideas, parts you want to see built?
 **Talking points**
+- Leave this slide up during Q&A so people can scan the QR code for the deck, skills, prompts, and scripts.
 - Close with a practical first project: a bracket with one measured interface, one tunable dimension, and one test you can run cheaply.
 - If someone brings a part idea, ask what it mates with and what would count as success before talking about tools.
 **Likely question: What should I take away if I only remember one thing?**
