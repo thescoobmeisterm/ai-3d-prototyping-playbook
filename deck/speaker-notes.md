@@ -16,7 +16,7 @@ No. Most of what’s shown is prototype evidence. A render, a passing mesh check
 
 ## Modeling by hand in Tinkercad & Blender
 **Talking points**
-- Walk through a simple bracket: place a box, add a hole, align, subtract, and export. The hand-placed scene is a teaching illustration, not a historic screenshot.
+- These are my Tinkercad screenshots of a similar clock part I modeled by hand a few years ago, not the chime selector from the later case study. On the left, point out the individual solids and translucent hole shapes. On the right, show the resulting grouped model.
 - Manual tools still make sense for a quick sketch. Our pain point was replaying a sequence of changes and explaining which dimensions mattered.
 **Likely question: Can’t regular CAD already do parametric modeling?**
 Yes. This is not a claim that AI invented parametric CAD. The change is that an agent can draft and run the generator from a brief, and we can review it alongside the checks.

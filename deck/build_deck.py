@@ -160,20 +160,15 @@ for i, (img, name, sub) in enumerate(tiles):
 footer(s, 2)
 
 # 3 ─ Then ---------------------------------------------------------------------
-s = new_slide("This is how we used to work — Tinkercad for quick stuff, Blender for anything organic. "
-              "The picture is literally that: hand-placed primitives, a wall that's 1.5° off, a hole cylinder hanging "
-              "over the edge. Nothing wrong with these tools; the problem is the knowledge lived in clicks.")
+s = new_slide()
 title(s, "Then", "Modeling by hand in Tinkercad & Blender")
-image(s, "oldway.png", 0.6, 1.75, 6.6, 4.75)
-caption(s, 0.6, 6.55, 6.6, "Hand-placed primitives: note the tilted wall and the hole hanging off the edge.")
-bullets(s, 7.6, 1.85, 5.2, 4.8, [
-    ("Calipers, sketches, guesswork ", "— dimensions on paper, copied in by hand"),
-    ("Drag, snap, group ", "— boxes + 'hole' cylinders in Tinkercad; push/pull & booleans in Blender"),
-    ("Eyeball alignment ", "— small offsets survive until the print"),
-    ("Export → slice → print → fail ", "— first real check is a 3-hour print"),
-    ("Change one size = redo the clicks ", "— no parameters, no history worth keeping"),
-    ("Knowledge in one person's head ", "— the next project starts from zero"),
-], size=16)
+caption(s, 0.6, 1.52, 12.1, "An earlier clock part, modeled by hand in Tinkercad", size=16)
+image(s, "tinkercad-clock-shapes.jpg", 0.6, 2.0, 5.93, 3.4)
+image(s, "tinkercad-clock-result.jpg", 6.77, 2.0, 5.93, 3.4)
+text(s, 0.6, 5.55, 5.93, 0.4, "01  Place and align solids and hole shapes", size=17, bold=True)
+text(s, 6.77, 5.55, 5.93, 0.4, "02  Group shapes into the finished model", size=17, bold=True)
+box(s, 0.6, 6.19, 12.1, 0.58, fill=PANEL)
+text(s, 0.78, 6.30, 11.7, 0.39, "Tinkercad: drag, align, group. In Blender: mesh edits and booleans. Revisions meant editing the model again.", size=15, color=MUTED)
 footer(s, 3)
 
 # 4 ─ Now: pipeline -----------------------------------------------------------------
