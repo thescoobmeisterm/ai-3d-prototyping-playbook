@@ -366,8 +366,9 @@ progression("Example 1 · clock part", "Reproducing a clock part from photos", "
     ("SOURCE PHOTO", "clock-original.jpg", "Original selector", "A standard sticky note provided a rough scale."),
     ("V1 · CAD", "clock-v1.jpg", "First test-fit model", "Rescaled to ~63 mm; side-entry slot missing."),
     ("REV 2 · CAD", "clock-r2-mount.jpg", "Mounting slot added", "Revised the recess to match the original’s side-entry slot."),
-], "Size was reported too large; compare it with the original using calipers.",
-   "What changed: the reference photo exposed a missing feature; the fit feedback prompted a measurement guide.")
+], "Original at the back, test print in front. Fit still needs checking.",
+   "The reference photo exposed a missing feature; print feedback prompted a caliper measurement guide.",
+   photo_label="Original vs. test print")
 
 progression("Example 2 · robotics", "InMoov Petit legs: modifying existing parts", "inmoov", [
     ("SOURCE STL", "inmoov-joint-source.png", "Existing joint", "Keep original meshes and pivot locations as references."),
@@ -380,8 +381,9 @@ progression("Example 3 · enclosure design", "Badgeware Cyberdeck: armour for th
     ("CONCEPT IMAGE", "cyberdeck-concept.jpg", "Enclosure concept", "The look came from the concept; dimensions came from the boards."),
     ("V1 · CAD", "cyberdeck-v1.png", "Common fit frame", "A plain frame to establish the hardware envelope."),
     ("V2 · CAD", "cyberdeck-tufty.png", "Device-specific armour", "Board-specific fronts, button access and a shared rear tray."),
-], "Check board fit first, then press and release every button.",
-   "Three board references cleared the digital overlap checks; real button feel and fit still need testing.")
+], "First competition enclosure print. Check board fit and button travel next.",
+   "Three board references cleared the digital overlap checks; real button feel and fit still need testing.",
+   photo_label="First competition print")
 
 progression("Example 4 · robot accessory", "GrowBot saddle: from blob to Western saddle", "growbot", [
     ("DESIGN BRIEF", "growbot-source.png", "Hold a cased phone", "Use the case dimensions and a flat mounting surface."),

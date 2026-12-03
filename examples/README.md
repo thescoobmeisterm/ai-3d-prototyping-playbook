@@ -6,6 +6,8 @@ The six projects covered in the talk. All are test-fit prototypes unless noted. 
 ![Clock chime selector](../deck/assets/clock-six-views.png)
 A chime-selector cam rebuilt from photos plus one caliper measurement (63 mm). The outline was traced and scaled, and the cams were swept in about 40 lines of Python. Rev 2 fixed the mount after the end-view render showed a side-entry slot. Script: [`scripts/examples/clock_chime_selector.py`](../scripts/examples/clock_chime_selector.py).
 
+[Original clock selector and test print](../deck/assets/clock-print.jpg)
+
 ## 2. InMoov Petit leg modifications
 ![InMoov leg joints](../deck/assets/inmoov-leg-joints.png)
 Joint connectors (aligned and 90°-twisted) fused from the original STLs at source scale, plus feet v1 → v2 (opened toe bracket, 5 mm sole) that keep the original pivot ears. The source files were never modified.
@@ -13,6 +15,8 @@ Joint connectors (aligned and 90°-twisted) fused from the original STLs at sour
 ## 3. Badgeware Cyberdeck design
 ![Cyberdeck V2](../deck/assets/cyberdeck-tufty.png)
 Screw-fastened armour for the Pimoroni Tufty, Badger and Blinky 2350, styled after a concept image. 344,930 reference-surface samples show zero penetration across all three boards.
+
+[First Badgeware competition enclosure print](../deck/assets/cyberdeck-print.jpg)
 
 ## 4. GrowBot saddle
 ![GrowBot saddle v2](../deck/assets/growbot-saddle-v2-phone.png)

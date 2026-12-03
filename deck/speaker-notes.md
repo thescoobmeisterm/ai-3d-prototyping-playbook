@@ -59,7 +59,7 @@ No. It tells the agent what to do. The verifier and the human review tell you wh
 ## Reproducing a clock part from photos
 **Talking points**
 - Trace the visible outline, use the sticky-note photo to estimate about 63 mm overall, then script the cam profiles. Use the measurement guide to confirm the dimensions that the photos couldn’t establish.
-- The owner spotted the missing side-entry slot. A revised export and a view aimed at the slot made that change inspectable. The owner reported it was a little big, but we don’t have a print photo on this slide.
+- The owner spotted the missing side-entry slot. The final photo compares the original at the back with the printed replica in front. The owner reported the size was a little big; the photo alone doesn’t establish fit or identify the printed revision.
 **Likely question: Could you reproduce it accurately from one photo?**
 Not reliably. Perspective and hidden features can fool you. Use multiple views, a real measurement to set scale, and caliper readings for the mating features before claiming fit.
 
@@ -73,7 +73,7 @@ No. Check servo fit and joint travel on the physical assembly before load or gai
 ## Badgeware Cyberdeck: armour for three boards
 **Talking points**
 - Use the concept for the look; use the board models for the dimensions. Point to the real USB location and the move from a common fit frame to device-specific fronts.
-- The checks found no penetration against the modeled board references. They did not measure how a printed button feels.
+- Show the first competition enclosure print. The digital overlap checks passed against the board references, but the photo doesn’t establish board fit or button travel.
 **Likely question: How did you check button clearance?**
 Check the cap against the modeled switch location and test its travel envelope in CAD. On the assembled print, test that every button presses, registers, and springs back without sticking.
 
