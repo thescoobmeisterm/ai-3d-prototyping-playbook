@@ -331,13 +331,14 @@ def looping_video(slide, stem, x, y, w, h):
     raise RuntimeError("Embedded video timing node not found")
 
 
-def progression(kicker, heading, stem, stages, test, takeaway, photo_label="Print photo", video=None):
+def progression(kicker, heading, stem, stages, test, takeaway, photo_label="Print photo", video=None, physical_check=True):
     s = new_slide()
     title(s, kicker, heading)
     photos = (A / f"{stem}-print{ext}" for ext in (".jpg", ".png"))
     photo = next((path for path in photos if path.exists()), None)
-    stages = [*stages, ("PHYSICAL CHECK", photo.name if photo else None,
-                       "Video · on the vacuum" if video else photo_label if photo else "No print photo on file", test)]
+    if physical_check:
+        stages = [*stages, ("PHYSICAL CHECK", photo.name if photo else None,
+                           "Video · on the vacuum" if video else photo_label if photo else "No print photo on file", test)]
     w = 2.88
     for i, (step, asset, heading, detail) in enumerate(stages):
         x = 0.6 + i * 3.08
@@ -371,11 +372,12 @@ progression("Example 1 · clock part", "Reproducing a clock part from photos", "
    photo_label="Original vs. test print")
 
 progression("Example 2 · robotics", "InMoov Petit legs: modifying existing parts", "inmoov", [
+    ("ROBOT REFERENCE", "inmoov-robot-reference.jpg", "InMoov Petit", "Reference photo from the Printables project listing."),
     ("SOURCE STL", "inmoov-joint-source.png", "Existing joint", "Keep original meshes and pivot locations as references."),
     ("V1 · CAD", "inmoov-foot-v1.png", "First foot design", "Clover footprint, closed toe bracket and 8 mm sole."),
     ("V2 · CAD", "inmoov-foot-v2.png", "Open toe bracket", "U-shaped opening and 5 mm sole; pivot holes unchanged."),
-], "Test one foot for servo fit and clearance through the ankle’s travel.",
-   "The leg work also included aligned and 90°-twisted joint variants. Passing mesh checks is not a gait test.")
+], None, "The foot hasn’t been printed yet. The first test print will check servo fit and ankle clearance.",
+   physical_check=False)
 
 progression("Example 3 · enclosure design", "Badgeware Cyberdeck: armour for three boards", "cyberdeck", [
     ("CONCEPT IMAGE", "cyberdeck-concept.jpg", "Enclosure concept", "The look came from the concept; dimensions came from the boards."),

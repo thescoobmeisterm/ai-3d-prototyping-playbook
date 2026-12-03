@@ -65,7 +65,7 @@ Not reliably. Perspective and hidden features can fool you. Use multiple views, 
 
 ## InMoov Petit legs: modifying existing parts
 **Talking points**
-- Start from an untouched reference mesh. Show the aligned and rotated joint variants, then the foot revision: the toe side opens and the sole goes from 8 mm to 5 mm while the pivot holes stay in place.
+- Start with the InMoov Petit photo from Printables for context. Then show the source joint and the two foot designs: V2 opens the toe side and reduces the sole from 8 mm to 5 mm while keeping the pivot holes in place. The foot hasn’t been printed yet.
 - Compare versions with the same camera, then check the features numerically. A picture alone won’t show a small pivot shift.
 **Likely question: Does passing the mesh checks mean it will walk?**
 No. Check servo fit and joint travel on the physical assembly before load or gait trials. Mesh checks don’t establish strength, torque margin, or stability.
