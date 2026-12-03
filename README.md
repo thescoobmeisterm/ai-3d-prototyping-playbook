@@ -49,6 +49,8 @@ blender -b -P scripts/render_inspection.py -- out/bracket.stl out/inspection
 ## Skills included
 
 - **ai-3d-prototyping-workflow** – the end-to-end loop; start here.
+- **[parametric-design](skills/parametric-design/SKILL.md)** – build rerunnable designs with measured interfaces, named parameters, and regression checks across variants.
+- **[multicolor-print-exports](skills/multicolor-print-exports/SKILL.md)** – split solids into named materials; export and verify one multipart 3MF and aligned per-material STLs.
 - **blender-inspection-renders** – consistent six-view sheets of the exact STL from agent-written Blender scripts.
 - **printable-accessory-design** – mounts, fitted accessories, robot parts, revising existing STLs, fit coupons.
 - **procedural-model-regression** – photo-derived parts and revision checks; Three.js procedural models.

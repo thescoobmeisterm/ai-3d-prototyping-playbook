@@ -71,6 +71,8 @@ description: "Use when designing printable mounts and fitted accessories."
 
 ## Completion gates
 
+- For a reusable generator with fixed hardware interfaces, use [parametric design](../parametric-design/SKILL.md). For geometry-based color separation, use [multicolor print exports](../multicolor-print-exports/SKILL.md).
+
 - Do not substitute a preview for a manufacturing artifact when asked for a printable model.
 - Do not infer successful fit from a manufacturer's bounding box or watertight mesh.
 - Compare renders of the actual exported assembly directly against the supplied reference views before packaging; check the feature checklist, not just colours and corner chamfers. Show an isolated front part and an installed assembly separately so a rear plate or exposed reference PCB cannot obscure whether the intended face exists. Revise missing silhouette, layering, face coverage and detail density before claiming stylistic completion. Keep a mechanically checked but visually simplified version as a fit-development prototype, not the finished reference design; obtain visual approval of a real CAD assembly preview before treating the exterior as accepted.
