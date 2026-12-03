@@ -2,7 +2,7 @@
 
 Skills, prompts and scripts from our design.ai talk **"From clicks to prompts"**: how we use AI agents, reusable skills, Blender and small Python scripts to prototype 3D parts for circuit boards, robots, clock parts and more.
 
-![Inspection sheet rendered by scripts/render_inspection.py](deck/assets/bracket-inspection.png)
+![Clock chime selector Rev 2: six inspection views of the exported STL](deck/assets/clock-demo-inspection.jpg)
 
 ## Example projects
 

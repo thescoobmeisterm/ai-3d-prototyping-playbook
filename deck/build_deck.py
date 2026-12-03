@@ -389,8 +389,8 @@ progression("Example 6 · circuit hardware", "Cyberdeck circuit cartridges & rai
 s = new_slide("This is the habit that made AI output trustworthy enough to print. The checks are cheap; the render is of the exact "
               "exported file, never a separate preview model. And we label anything not physically tested as unverified.")
 title(s, "Trust, but verify", "No STL leaves without proof")
-image(s, "bracket-inspection.png", 0.6, 1.8, 6.6, 4.75)
-caption(s, 0.6, 6.58, 6.6, "scripts/render_inspection.py: six views of the exact exported STL.")
+image(s, "inmoov-foot-v2-inspection.jpg", 0.6, 1.8, 6.6, 4.75)
+caption(s, 0.6, 6.58, 6.6, "InMoov Petit foot V2: six views of the exported STL.")
 checks = [
     "One watertight solid, positive volume",
     "Extents match the brief (units stated)",
@@ -467,23 +467,26 @@ s = new_slide("If time allows, run this live. Three commands: generate, check, r
 title(s, "Try it", "Three commands from idea to inspection sheet")
 box(s, 0.6, 1.85, 6.4, 4.7, fill=RGBColor(0x0A, 0x0F, 0x1C), line=PANEL2)
 cmd = [
-    [("# 1  generate a parametric part", {"color": MUTED})],
-    [("uv run --with manifold3d --with trimesh \\", {})],
-    [("  scripts/examples/parametric_bracket.py \\", {})],
-    [("  --width 30 --leg 40 --out bracket.stl", {"color": TEAL})],
-    [(" ", {})],
-    [("# 2  prove it's one printable solid", {"color": MUTED})],
-    [("uv run --with trimesh \\", {})],
-    [("  scripts/mesh_check.py bracket.stl", {})],
-    [(" ", {})],
-    [("# 3  render the exact export", {"color": MUTED})],
-    [("blender -b -P scripts/render_inspection.py \\", {})],
-    [("  -- bracket.stl out/", {"color": TEAL})],
+    [('# 1  regenerate the clock selector at 63 mm', {"color": MUTED})],
+    [('D=scripts/examples', {})],
+    [('uv run --with manifold3d --with trimesh \\', {})],
+    [('  --with shapely --with numpy --with scipy \\', {})],
+    [('  "$D/clock_chime_selector.py" 63', {})],
+    [('P="$D/chime-selector-r2.stl"', {})],
+    [('', {})],
+    [('# 2  check the exported mesh', {"color": MUTED})],
+    [('uv run --with trimesh --with numpy \\', {})],
+    [('  --with scipy --with networkx \\', {})],
+    [('  scripts/mesh_check.py "$P"', {})],
+    [('', {})],
+    [('# 3  render six inspection views', {"color": MUTED})],
+    [('blender -b -P scripts/render_inspection.py \\', {})],
+    [('  -- "$P" out/clock-views --color f4a261', {})],
 ]
-text(s, 0.85, 2.05, 6.0, 4.4, cmd, size=14, font=MONO, spacing=1.05)
-image(s, "bracket-inspection.png", 7.3, 1.85, 5.4, 3.6)
-bullets(s, 7.3, 5.6, 5.4, 1.2, [("Result: ", "40 × 30 × 40 mm, one watertight body, six views"),
-                                 ("Change a number, ", "re-run — that's the whole revision cycle")], size=14, gap=4)
+text(s, 0.85, 2.02, 6.0, 4.4, cmd, size=12.5, font=MONO, spacing=1.04)
+image(s, "clock-demo-inspection.jpg", 7.3, 1.85, 5.4, 3.6)
+bullets(s, 7.3, 5.6, 5.4, 1.2, [("Clock selector Rev 2: ", "one watertight body, six views"),
+                                 ("Measured bounds: ", "62.99 × 26.36 × 16.63 mm")], size=14, gap=4)
 footer(s, 14)
 
 # 15 ─ Lessons & limits ------------------------------------------------------------

@@ -40,7 +40,7 @@ We don’t have a controlled timing comparison. The clearest benefit is repeatab
 - Distinguish the agent (which reads instructions and runs tools), the model (which proposes and reasons), and the geometry tools (which actually create or check the part).
 - Use Python geometry libraries for measured solids and Blender scripts for selected geometry operations and inspection renders. Use native EDA tools for PCB sign-off.
 **Likely question: What’s the minimum setup?**
-For the bracket demo: Python through uv, the repo scripts, and Blender for renders. You can run the demo without any AI account or Blender MCP.
+For the clock-part demo: Python through uv, the repo scripts, and Blender for renders. You can run the demo without any AI account or Blender MCP.
 
 ## Which AI models to use, by job
 **Talking points**
@@ -101,6 +101,7 @@ No. Review the boards in KiCad, verify DRC and fabrication outputs, then test un
 
 ## No STL leaves without proof
 **Talking points**
+- Point to the InMoov Petit foot V2 inspection sheet. The U-shaped toe opening and pivot holes are visible from different angles.
 - Reopen the STL from disk. Check bounds, positive volume, watertightness, and the expected number of bodies. Render that exact file with fixed camera views.
 - Then check the specific interface: gap, insertion path, access, or retained features. Use the slicer and a coupon for the physical process.
 **Likely question: What does watertight mean, and what doesn’t it prove?**
@@ -122,8 +123,8 @@ Show the view where the mismatch is visible. Name the feature and ask for a narr
 
 ## Three commands from idea to inspection sheet
 **Talking points**
-- Run the README commands from the repo root: generate the bracket, check the exported STL, and render it. Use the README for the full dependency list.
-- Change the width, save to a new filename, and compare the reported extents. Keep the repo’s pre-rendered sheet ready if the live render takes too long.
+- Run the slide commands from the repo root: regenerate the clock selector, check the exported STL, and render it.
+- Change the 63 mm input and compare the new extents. Preserve the first export before rerunning: the generator writes to the same filename. Keep the pre-rendered sheet handy for the live demo.
 **Likely question: Do I need to understand all the Python?**
 Start with the CLI parameters and the JSON check report. For real parts, have someone review the generator and the critical checks; don’t rely on a green report you can’t explain.
 
